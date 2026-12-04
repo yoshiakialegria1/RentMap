@@ -282,13 +282,16 @@
     setActive(id);
 
     detailEl.textContent = "";
-    var back = el("button", "back", "← All houses");
+    var back = el("button", "back");
     back.type = "button";
+    back.title = "Back to all houses";
+    back.setAttribute("aria-label", "Back to all houses");
+    back.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
     back.addEventListener("click", closeDetail);
-    detailEl.appendChild(back);
 
     var photo = el("div", "photo");
     photo.appendChild(picture(l, true));
+    photo.appendChild(back);
     detailEl.appendChild(photo);
     detailEl.appendChild(el("p", "caption", l.photo
       ? "Photo provided by the owner."
