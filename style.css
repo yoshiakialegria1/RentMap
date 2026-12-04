@@ -706,8 +706,6 @@ body.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
 .folder summary { display: flex; align-items: center; gap: 14px; padding: 14px 16px; cursor: pointer; list-style: none; }
 .folder summary::-webkit-details-marker { display: none; }
 .folder summary:hover { background: var(--tint); }
-.foldericon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #fff0e4; }
-.foldericon svg { width: 22px; height: 22px; fill: var(--accent); }
 .foldername { flex: 1; min-width: 0; }
 .foldername b { display: block; font-size: 16px; }
 .foldername small { font-size: 13px; color: var(--muted); }

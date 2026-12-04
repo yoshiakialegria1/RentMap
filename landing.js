@@ -29,9 +29,6 @@
 
     var folder = el("details", "folder");
     var head = el("summary");
-    var icon = el("span", "foldericon");
-    icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>';
-    head.appendChild(icon);
     var title = el("span", "foldername");
     title.appendChild(el("b", null, name));
     title.appendChild(el("small", null, list.length + (list.length === 1 ? " place" : " places") +
