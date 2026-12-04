@@ -31,8 +31,20 @@ window.RENTMAP = {
   // for the number of nights. No free data source has hotel prices, so this is
   // kept by hand: hotel id (the last part of its link) and the price, e.g.
   //   PRICES: { "n255061351": 1500, "w123456789": 2800 },
-  // A hotel without an entry shows "Price per night not listed".
+  // A hotel without an entry shows the estimate below instead.
   PRICES: {},
+
+  // Typical price per night in pesos, [low, high], by type of place. Shown,
+  // clearly marked as an estimate, for every hotel that has no entry in
+  // PRICES. These are rough figures: adjust them to what you see locally, or
+  // delete a line to show "Price per night not listed" for that type.
+  TYPICAL_PRICES: {
+    "Hotel": [1500, 4000],
+    "Resort": [2500, 8000],
+    "Guest house": [800, 2500],
+    "Motel": [600, 1800],
+    "Hostel": [400, 1000]
+  },
 
   // Google Maps API key for the Street View pictures (Maps Embed API).
   // Leave empty to use the keyless embed. See the README for how to get one.
