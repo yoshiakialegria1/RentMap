@@ -3,80 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RentMap Bulacan — rental houses on a map</title>
-<meta name="description" content="Browse rental houses in Bulacan on a map, with details and a Google Street View picture of every house.">
+<title>RentMap Bulacan — hotels on a map</title>
+<meta name="description" content="Hotels, resorts and guest houses in Bulacan on a live map, with open-now status, details and a Google Street View picture.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="./" aria-label="RentMap home">
-    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 4.2 3.6 3V13h-2.3v-2.3h-2.6V13H8.4V9.200Z"/></svg>
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 4.2 3.6 3V13h-2.3v-2.3h-2.6V13H8.400V9.200Z"/></svg>
     <span>RentMap</span>
   </a>
   <p class="region" id="region"></p>
   <p class="count" id="count" aria-live="polite"></p>
 </header>
 
-<p id="sample-note" class="note" hidden>
-  <strong>Sample data</strong> — these listings are placeholders, not real houses for rent.
+<p class="note">
+  <span id="updated">Loading live hotel data…</span>
+  <button type="button" class="linkbtn" id="refresh" hidden>Refresh</button>
 </p>
 
 <main class="layout">
   <aside class="side" id="side">
     <form class="filters" id="filters" onsubmit="return false">
       <label class="search">
-        <span class="sr">Search houses</span>
+        <span class="sr">Search hotels</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg>
-        <input type="search" id="q" placeholder="Search town, barangay, feature…" autocomplete="off">
+        <input type="search" id="q" placeholder="Search hotel, town, feature…" autocomplete="off">
       </label>
 
-      <div class="chips" id="towns" role="group" aria-label="Town"></div>
+      <div class="townrow">
+        <button type="button" class="arrow" id="towns-prev" aria-label="Show earlier towns" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+        </button>
+        <div class="chips" id="towns" role="group" aria-label="Town"></div>
+        <button type="button" class="arrow" id="towns-next" aria-label="Show more towns" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+        </button>
+      </div>
 
       <div class="selects">
         <label class="field">
-          <span>Max rent</span>
-          <select id="max-rent"><option value="">Any</option></select>
-        </label>
-        <label class="field">
-          <span>Bedrooms</span>
-          <select id="min-beds">
-            <option value="">Any</option>
-            <option value="1">1+</option>
-            <option value="2">2+</option>
-            <option value="3">3+</option>
-            <option value="4">4+</option>
-          </select>
+          <span>Type</span>
+          <select id="type"><option value="">Any</option></select>
         </label>
         <label class="field">
           <span>Sort by</span>
           <select id="sort">
-            <option value="rent-asc">Lowest rent</option>
-            <option value="rent-desc">Highest rent</option>
-            <option value="beds-desc">Most bedrooms</option>
-            <option value="available">Available soonest</option>
+            <option value="open">Open first</option>
+            <option value="name">Name A–Z</option>
+            <option value="stars">Most stars</option>
           </select>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="open-only">
+          <span>Open now</span>
         </label>
       </div>
     </form>
 
     <ul class="list" id="list"></ul>
     <div class="empty" id="empty" hidden>
-      <p>No houses match these filters.</p>
-      <button type="button" class="btn ghost" id="clear">Clear filters</button>
+      <p id="empty-text"></p>
+      <button type="button" class="btn ghost" id="empty-action"></button>
     </div>
 
     <section class="detail" id="detail" hidden aria-live="polite"></section>
   </aside>
 
   <div class="mapwrap">
-    <div class="map" id="map" role="application" aria-label="Map of rental houses in Bulacan"></div>
+    <div class="map" id="map" role="application" aria-label="Map of hotels in Bulacan"></div>
     <button type="button" class="mapbtn" id="home">Show all of Bulacan</button>
   </div>
 </main>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="listings.js"></script>
+<script src="config.js"></script>
+<script src="hours.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
