@@ -87,6 +87,14 @@
     if (n > 0) prices[String(id).split("/").pop()] = n;
   });
   function priceOf(h) { return prices[h.id] || 0; }
+  // Typical [low, high] per night for this kind of place, used when the hotel
+  // has no price of its own. Always shown as an estimate.
+  var typical = cfg.TYPICAL_PRICES || {};
+  function rangeOf(h) {
+    var r = typical[h.type];
+    return Array.isArray(r) && r[0] > 0 && r[1] >= r[0] ? r : null;
+  }
+  function rangeText(r, times) { return money(r[0] * times) + "–" + money(r[1] * times).slice(1); }
   function money(n) { return "₱" + Math.round(n).toLocaleString("en-PH"); }
   var nights = 1;   // remembered while browsing, for the total on a hotel's page
 
@@ -503,6 +511,13 @@
     sel.value = present[keep] ? keep : "";
   }
 
+  // Exact prices first, cheapest at the top; then estimates by their low end.
+  function sortPrice(h) {
+    if (priceOf(h)) return priceOf(h);
+    var r = rangeOf(h);
+    return r ? 1e7 + r[0] : Infinity;
+  }
+
   var RANK = { open: 0, unclear: 1, unknown: 1, booked: 2, closed: 3 };
 
   function visible() {
@@ -520,7 +535,7 @@
     out.sort(function (a, b) {
       var byName = a.name.localeCompare(b.name);
       if (sort === "stars") return b.stars - a.stars || byName;
-      if (sort === "price") return (priceOf(a) || Infinity) - (priceOf(b) || Infinity) || byName;
+      if (sort === "price") return sortPrice(a) - sortPrice(b) || byName;
       if (sort === "open") return RANK[status(a)] - RANK[status(b)] || byName;
       return byName;
     });
@@ -569,10 +584,15 @@
       card.appendChild(el("h3", null, h.name));
       card.appendChild(el("p", "area", place(h)));
 
+      var range = rangeOf(h);
       if (priceOf(h)) {
         var price = el("p", "cardprice", money(priceOf(h)));
         price.appendChild(el("small", null, " / night"));
         card.appendChild(price);
+      } else if (range) {
+        var est = el("p", "cardprice est", "About " + rangeText(range, 1));
+        est.appendChild(el("small", null, " / night · estimate"));
+        card.appendChild(est);
       }
 
       var bits = [];
@@ -640,16 +660,19 @@
     return a;
   }
 
-  // Price per night with a nights stepper and the total for the stay.
+  // Price per night with a nights stepper and the total for the stay. Uses the
+  // hotel's own price when the owner has set one, otherwise the typical range
+  // for its type, marked as an estimate.
   function priceBox(h) {
     var box = el("div", "pricebox");
-    var per = priceOf(h);
-    if (!per) {
+    var per = priceOf(h), range = per ? null : rangeOf(h);
+    if (!per && !range) {
       box.appendChild(el("p", "pricenone", "Price per night not listed"));
-      box.appendChild(el("p", "pricehint", "Use “Check rooms and prices” below for current rates."));
       return box;
     }
-    var price = el("p", "price", money(per));
+
+    if (range) box.appendChild(el("span", "esttag", "Estimate"));
+    var price = el("p", "price", per ? money(per) : rangeText(range, 1));
     price.appendChild(el("small", null, " / night"));
     box.appendChild(price);
 
@@ -662,7 +685,7 @@
     count.setAttribute("aria-live", "polite");
     function draw() {
       count.textContent = plural(nights, "night");
-      total.textContent = "Total " + money(per * nights);
+      total.textContent = (per ? "Total " + money(per * nights) : "Total about " + rangeText(range, nights));
       minus.disabled = nights <= 1;
       plus.disabled = nights >= 60;
     }
@@ -671,7 +694,9 @@
     row.appendChild(minus); row.appendChild(count); row.appendChild(plus);
     box.appendChild(row);
     box.appendChild(total);
-    box.appendChild(el("p", "pricehint", "Price set by the site owner. Confirm the rate with the hotel before booking."));
+    box.appendChild(el("p", "pricehint", per
+      ? "Confirm the rate with the hotel before booking."
+      : "Typical range for a " + h.type.toLowerCase() + " in this region, not this place’s own rate. Ask the hotel for the exact price."));
     draw();
     return box;
   }

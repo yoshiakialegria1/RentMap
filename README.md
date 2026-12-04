@@ -41,7 +41,9 @@ It is a static site: no build step, no server code, no API key.
 - **Price per night**: also a hand-kept list, for the same reason. Add
   `"hotel id": price` to `PRICES` in `config.js`; the hotel then shows the
   price on its card, and its page gets a nights counter with the total for
-  the stay. Hotels without an entry show "Price per night not listed".
+  the stay. A hotel without an entry shows the typical range for its type
+  from `TYPICAL_PRICES` in `config.js`, labelled **Estimate** everywhere it
+  appears; those ranges are rough figures meant to be adjusted.
 - **Room availability and prices**: not available from any free, keyless
   source. **Check rooms and prices** opens Google's hotel search for that
   hotel, which shows current availability.

@@ -303,6 +303,19 @@ h2, h3, p { margin: 0; }
 .price { font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
 .price small { font-size: 14px; font-weight: 400; color: var(--grey-500); letter-spacing: 0; }
 .pricenone { font-weight: 700; }
+.cardprice.est { font-size: 14px; font-weight: 700; }
+.esttag {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
 .pricehint { margin-top: 6px; font-size: 12px; color: var(--grey-500); }
 .nights { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .nightcount { min-width: 76px; font-weight: 700; text-align: center; }
