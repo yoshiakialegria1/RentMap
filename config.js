@@ -27,6 +27,13 @@ window.RENTMAP = {
   // "n123456". Remove it when rooms are free again.
   FULLY_BOOKED: [],
 
+  // Price per night in pesos, shown on the hotel's card and page with a total
+  // for the number of nights. No free data source has hotel prices, so this is
+  // kept by hand: hotel id (the last part of its link) and the price, e.g.
+  //   PRICES: { "n255061351": 1500, "w123456789": 2800 },
+  // A hotel without an entry shows "Price per night not listed".
+  PRICES: {},
+
   // Google Maps API key for the Street View pictures (Maps Embed API).
   // Leave empty to use the keyless embed. See the README for how to get one.
   GOOGLE_MAPS_API_KEY: "",
