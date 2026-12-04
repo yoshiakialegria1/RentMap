@@ -45,8 +45,16 @@
 
   function coords(l) { return l.lat + "," + l.lng; }
 
-  // Google Street View picture of the house (no API key needed).
+  // Google Street View picture of the house. With GOOGLE_MAPS_API_KEY set this
+  // uses the official Maps Embed API; without a key it falls back to the
+  // keyless embed, which Google does not guarantee.
+  var googleKey = (cfg.GOOGLE_MAPS_API_KEY || "").trim();
+
   function streetViewEmbed(l) {
+    if (googleKey) {
+      return "https://www.google.com/maps/embed/v1/streetview?key=" + encodeURIComponent(googleKey) +
+        "&location=" + coords(l) + "&heading=" + (l.heading || 0) + "&pitch=0&fov=80";
+    }
     return "https://www.google.com/maps?layer=c&cbll=" + coords(l) +
       "&cbp=11," + (l.heading || 0) + ",0,0,0&output=svembed";
   }

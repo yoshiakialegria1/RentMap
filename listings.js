@@ -28,6 +28,9 @@ window.RENTMAP = {
   SAMPLE_DATA: true,
   CURRENCY: "₱",
   REGION: "Bulacan, Philippines",
+  // Google Maps API key for the Street View pictures (Maps Embed API).
+  // Leave empty to use the keyless embed. See the README for how to get one.
+  GOOGLE_MAPS_API_KEY: "",
   // Where the map opens when no house is selected: [lat, lng], zoom
   HOME: { center: [14.85, 120.93], zoom: 11 },
   LISTINGS: [
