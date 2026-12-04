@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RentMap — rental houses on a map</title>
+<meta name="description" content="Browse rental houses on a map, with details and a Google Street View picture of every house.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>RentMap</h1>
+  <p class="tagline">Rental houses on a map</p>
+  <span id="count" class="count" aria-live="polite"></span>
+</header>
+
+<p id="sample-note" class="note" hidden>
+  Sample data — these listings are placeholders, not real houses for rent.
+</p>
+
+<main class="layout">
+  <aside class="side" id="side">
+    <form class="filters" id="filters" onsubmit="return false">
+      <label class="field wide">
+        <span>Search</span>
+        <input type="search" id="q" placeholder="Area, title, feature…" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Max rent</span>
+        <select id="max-rent"><option value="">Any</option></select>
+      </label>
+      <label class="field">
+        <span>Bedrooms</span>
+        <select id="min-beds">
+          <option value="">Any</option>
+          <option value="1">1+</option>
+          <option value="2">2+</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="rent-asc">Rent, low to high</option>
+          <option value="rent-desc">Rent, high to low</option>
+          <option value="beds-desc">Most bedrooms</option>
+          <option value="available">Available soonest</option>
+        </select>
+      </label>
+    </form>
+
+    <ul class="list" id="list"></ul>
+    <p class="empty" id="empty" hidden>No houses match these filters.</p>
+
+    <section class="detail" id="detail" hidden aria-live="polite"></section>
+  </aside>
+
+  <div class="map" id="map" role="application" aria-label="Map of rental houses"></div>
+</main>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="listings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
