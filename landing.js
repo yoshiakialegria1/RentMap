@@ -1,4 +1,4 @@
-/* Landing page: fills the place picker, the numbers and the place cards from config.js. */
+/* Landing page: fills the numbers and the region folders from config.js. */
 (function () {
   "use strict";
 
@@ -22,34 +22,33 @@
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
   });
 
-  var select = document.getElementById("finder-place");
   var regions = document.getElementById("regions");
   names.forEach(function (name) {
-    var og = document.createElement("optgroup");
-    og.label = name;
-    var block = el("div");
-    block.appendChild(el("h3", null, name));
-    var grid = el("div", "places");
-    groups[name].forEach(function (p) {
-      var o = el("option", null, p.name);
-      o.value = p.id;
-      og.appendChild(o);
+    var list = groups[name];
+    var hotels = list.reduce(function (sum, p) { return sum + (counts[p.id] || 0); }, 0);
 
+    var folder = el("details", "folder");
+    var head = el("summary");
+    var title = el("span", "foldername");
+    title.appendChild(el("b", null, name));
+    title.appendChild(el("small", null, list.length + (list.length === 1 ? " place" : " places") +
+      (hotels ? " · " + hotels.toLocaleString("en-PH") + " places to stay" : "")));
+    head.appendChild(title);
+    var chev = el("span", "chev");
+    chev.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    head.appendChild(chev);
+    folder.appendChild(head);
+
+    var grid = el("div", "places");
+    list.forEach(function (p) {
       var a = el("a", "placecard");
       a.href = link(p);
       a.appendChild(el("b", null, p.name));
       a.appendChild(el("span", null, counts[p.id] ? counts[p.id].toLocaleString("en-PH") + " places to stay" : "Open on the map"));
       grid.appendChild(a);
     });
-    select.appendChild(og);
-    block.appendChild(grid);
-    regions.appendChild(block);
-  });
-
-  document.getElementById("finder").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var p = places.filter(function (x) { return x.id === select.value; })[0] || places[0];
-    location.href = link(p);
+    folder.appendChild(grid);
+    regions.appendChild(folder);
   });
 
   var total = places.reduce(function (sum, p) { return sum + (counts[p.id] || 0); }, 0);
