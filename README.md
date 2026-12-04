@@ -1,6 +1,6 @@
 # RentMap
 
-Rental houses on a map. Each house has its details (rent, bedrooms, bathrooms,
+Rental houses in Bulacan, Philippines, on a map, with rents in pesos (₱). Each house has its details (rent, bedrooms, bathrooms,
 size, availability, features) and a Google Street View picture, plus
 one-click directions in Google Maps. The interface is black and white.
 
@@ -27,6 +27,8 @@ All listings live in `listings.js`; the fields are described at the top of
 that file. The entries that ship with the project are **samples** — replace
 them with real houses and set `SAMPLE_DATA: false` to hide the notice.
 
+- `area`: the town or city. The town buttons above the list are built from it.
+- `HOME`: where the map opens for "Show all of Bulacan".
 - `lat` / `lng`: in Google Maps, right-click the house and click the
   coordinates to copy them.
 - `heading`: the direction the Street View camera faces (0 = north,

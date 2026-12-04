@@ -5,13 +5,15 @@
   var listings = (cfg.LISTINGS || []).filter(function (l) {
     return typeof l.lat === "number" && typeof l.lng === "number";
   });
-  var currency = cfg.CURRENCY || "$";
+  var currency = cfg.CURRENCY || "₱";
+  var home = cfg.HOME || { center: [14.85, 120.93], zoom: 11 };
 
   var $ = function (id) { return document.getElementById(id); };
   var listEl = $("list"), detailEl = $("detail"), filtersEl = $("filters");
-  var emptyEl = $("empty"), countEl = $("count");
+  var emptyEl = $("empty"), countEl = $("count"), townsEl = $("towns");
 
   if (cfg.SAMPLE_DATA) $("sample-note").hidden = false;
+  $("region").textContent = cfg.REGION || "";
 
   /* ---------- helpers ---------- */
 
@@ -22,14 +24,21 @@
     return n;
   }
 
-  function money(n) { return currency + Number(n).toLocaleString("en-US"); }
+  function num(n) { return Number(n).toLocaleString("en-PH"); }
+  function money(n) { return currency + num(n); }
+
+  function priceNode(cls, l, suffix) {
+    var p = el("span", cls, money(l.rent));
+    p.appendChild(el("small", null, suffix));
+    return p;
+  }
 
   function fmtDate(iso) {
     if (!iso) return "Ask";
     var d = new Date(iso + "T00:00:00");
     if (isNaN(d)) return iso;
     if (d <= new Date()) return "Now";
-    return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+    return d.toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" });
   }
 
   function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
@@ -70,7 +79,8 @@
 
   /* ---------- map ---------- */
 
-  var map = L.map("map", { zoomControl: true });
+  var map = L.map("map", { zoomControl: false }).setView(home.center, home.zoom);
+  L.control.zoom({ position: "bottomright" }).addTo(map);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
@@ -79,12 +89,10 @@
 
   var markers = {};
   listings.forEach(function (l) {
-    var icon = L.divIcon({
-      className: "pin-wrap",
-      html: '<div class="pin"></div>',
-      iconSize: [0, 0]
+    var icon = L.divIcon({ className: "pin-wrap", html: '<div class="pin"></div>', iconSize: [0, 0] });
+    var m = L.marker([l.lat, l.lng], {
+      icon: icon, title: l.title, alt: l.title + ", " + money(l.rent) + " per month"
     });
-    var m = L.marker([l.lat, l.lng], { icon: icon, title: l.title, alt: l.title + ", " + money(l.rent) + " per month" });
     m.on("add", function () {
       m.getElement().querySelector(".pin").textContent = money(l.rent);
       m.getElement().classList.toggle("active", l.id === activeId);
@@ -93,18 +101,49 @@
     markers[l.id] = m;
   });
 
+  // Leaflet drops view changes requested while a zoom animation is running,
+  // so wait for it to finish first.
+  function move(fn) {
+    if (map._animatingZoom) map.once("zoomend", function () { move(fn); }); else fn();
+  }
+
+  function goHome() { move(function () { map.setView(home.center, home.zoom); }); }
+
   function fit(items) {
-    if (!items.length) return;
-    map.fitBounds(L.latLngBounds(items.map(function (l) { return [l.lat, l.lng]; })), {
-      padding: [50, 50], maxZoom: 16
+    if (!items.length) { goHome(); return; }
+    move(function () {
+      map.fitBounds(L.latLngBounds(items.map(function (l) { return [l.lat, l.lng]; })), {
+        padding: [40, 40], maxZoom: 15
+      });
     });
   }
 
   /* ---------- filters ---------- */
 
+  var town = "";
+
+  (function buildTownChips() {
+    var names = [];
+    listings.forEach(function (l) { if (l.area && names.indexOf(l.area) === -1) names.push(l.area); });
+    names.sort();
+    [""].concat(names).forEach(function (name) {
+      var chip = el("button", "chip", name || "All towns");
+      chip.type = "button";
+      chip.setAttribute("aria-pressed", String(name === town));
+      chip.addEventListener("click", function () {
+        town = name;
+        Array.prototype.forEach.call(townsEl.children, function (c) {
+          c.setAttribute("aria-pressed", String(c === chip));
+        });
+        renderList(true);
+      });
+      townsEl.appendChild(chip);
+    });
+  })();
+
   (function fillRentOptions() {
     var max = Math.max.apply(null, listings.map(function (l) { return l.rent; }).concat([0]));
-    var step = max > 20000 ? 10000 : max > 4000 ? 1000 : 500;
+    var step = max > 60000 ? 20000 : max > 20000 ? 5000 : max > 4000 ? 2000 : 500;
     for (var v = step; v < max; v += step) {
       var o = el("option", null, "Up to " + money(v));
       o.value = v;
@@ -117,6 +156,7 @@
     var maxRent = Number($("max-rent").value) || Infinity;
     var minBeds = Number($("min-beds").value) || 0;
     var out = listings.filter(function (l) {
+      if (town && l.area !== town) return false;
       if (l.rent > maxRent || (l.beds || 0) < minBeds) return false;
       if (!q) return true;
       var hay = [l.title, l.area, l.address, l.type, l.description].concat(l.features || []).join(" ").toLowerCase();
@@ -132,9 +172,25 @@
     return out;
   }
 
+  function clearFilters() {
+    $("q").value = "";
+    $("max-rent").value = "";
+    $("min-beds").value = "";
+    townsEl.firstChild.click();
+  }
+
   /* ---------- list ---------- */
 
   var activeId = null;
+
+  function place(l) { return [l.address, l.area].filter(Boolean).join(", "); }
+
+  function metaItem(parent, value, label) {
+    var s = el("span");
+    s.appendChild(el("b", null, value));
+    s.appendChild(document.createTextNode(" " + label));
+    parent.appendChild(s);
+  }
 
   function renderList(refit) {
     var items = visible();
@@ -145,19 +201,21 @@
       card.type = "button";
       card.dataset.id = l.id;
 
-      var thumb = el("div", "thumb");
+      var thumb = el("span", "thumb");
       thumb.appendChild(picture(l, false));
+      thumb.appendChild(el("span", "kind", l.type || "House"));
+      thumb.appendChild(priceNode("badge", l, " / mo"));
       card.appendChild(thumb);
 
-      var text = el("div");
-      text.appendChild(el("h3", null, l.title));
-      text.appendChild(el("p", "area", l.area));
-      var price = el("p", "price", money(l.rent));
-      price.appendChild(el("small", null, " / month"));
-      text.appendChild(price);
-      text.appendChild(el("p", "meta",
-        plural(l.beds, "bed") + " · " + plural(l.baths, "bath") + (l.sqft ? " · " + l.sqft.toLocaleString("en-US") + " sq ft" : "")));
-      card.appendChild(text);
+      var info = el("span", "info");
+      info.appendChild(el("h3", null, l.title));
+      info.appendChild(el("p", "area", place(l)));
+      var meta = el("span", "meta");
+      metaItem(meta, l.beds, l.beds === 1 ? "bed" : "beds");
+      metaItem(meta, l.baths, l.baths === 1 ? "bath" : "baths");
+      if (l.sqm) metaItem(meta, num(l.sqm), "sq m");
+      info.appendChild(meta);
+      card.appendChild(info);
 
       card.addEventListener("click", function () { openDetail(l.id); });
       card.addEventListener("mouseenter", function () { hover(l.id, true); });
@@ -174,9 +232,10 @@
       else if (map.hasLayer(m)) map.removeLayer(m);
     });
 
+    listEl.hidden = items.length === 0;
     emptyEl.hidden = items.length > 0;
     countEl.textContent = items.length === listings.length
-      ? plural(listings.length, "house")
+      ? plural(listings.length, "house") + " for rent"
       : items.length + " of " + plural(listings.length, "house");
     if (refit) fit(items);
   }
@@ -228,32 +287,36 @@
       : "Google Street View — drag to look around. The image may be older than the listing."));
 
     var body = el("div", "body");
+    body.appendChild(el("span", "kind", l.type || "House"));
     body.appendChild(el("h2", null, l.title));
-    body.appendChild(el("p", "area", [l.address, l.area].filter(Boolean).join(", ")));
+    body.appendChild(el("p", "area", place(l)));
     var price = el("p", "price", money(l.rent));
     price.appendChild(el("small", null, " / month"));
     body.appendChild(price);
 
     var dl = el("dl", "facts");
-    fact(dl, "Type", l.type || "House");
-    fact(dl, "Available", fmtDate(l.available));
     fact(dl, "Bedrooms", String(l.beds));
     fact(dl, "Bathrooms", String(l.baths));
-    if (l.sqft) fact(dl, "Size", l.sqft.toLocaleString("en-US") + " sq ft");
+    if (l.sqm) fact(dl, "Floor area", num(l.sqm) + " sq m");
+    fact(dl, "Available", fmtDate(l.available));
     if (l.contact) fact(dl, "Contact", l.contact);
     body.appendChild(dl);
 
-    if (l.description) body.appendChild(el("p", null, l.description));
+    if (l.description) {
+      body.appendChild(el("h3", null, "About this house"));
+      body.appendChild(el("p", null, l.description));
+    }
 
     if (l.features && l.features.length) {
+      body.appendChild(el("h3", null, "Features"));
       var tags = el("ul", "tags");
       l.features.forEach(function (f) { tags.appendChild(el("li", null, f)); });
       body.appendChild(tags);
     }
 
     var actions = el("div", "actions");
-    actions.appendChild(link("btn", "Directions", directionsLink(l)));
-    actions.appendChild(link("btn ghost", "Open in Google Maps", streetViewLink(l)));
+    actions.appendChild(link("btn", "Get directions", directionsLink(l)));
+    actions.appendChild(link("btn ghost", "Google Maps", streetViewLink(l)));
     var share = el("button", "btn ghost", "Copy link");
     share.type = "button";
     share.addEventListener("click", function () {
@@ -272,7 +335,7 @@
     back.focus();
 
     if (!map.hasLayer(markers[id])) markers[id].addTo(map);
-    map.setView([l.lat, l.lng], Math.max(map.getZoom(), 15));
+    move(function () { map.setView([l.lat, l.lng], Math.max(map.getZoom(), 15)); });
     if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
   }
 
@@ -282,7 +345,6 @@
     detailEl.hidden = true;
     detailEl.textContent = "";
     filtersEl.hidden = false;
-    listEl.hidden = false;
     history.replaceState(null, "", location.pathname + location.search);
     renderList(true);
     var card = id && listEl.querySelector('[data-id="' + id + '"]');
@@ -294,13 +356,17 @@
   ["q", "max-rent", "min-beds", "sort"].forEach(function (id) {
     $(id).addEventListener("input", function () { renderList(true); });
   });
+  $("clear").addEventListener("click", clearFilters);
+  $("home").addEventListener("click", function () {
+    if (activeId) closeDetail();
+    goHome();
+  });
   window.addEventListener("hashchange", function () {
     var id = location.hash.slice(1);
     if (id && markers[id]) openDetail(id); else if (activeId) closeDetail();
   });
 
-  if (listings.length) fit(listings); else map.setView([0, 0], 2);
-  renderList(false);
+  renderList(true);
   var start = location.hash.slice(1);
   if (start && markers[start]) openDetail(start);
 })();
