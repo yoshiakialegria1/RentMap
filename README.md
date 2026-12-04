@@ -44,6 +44,18 @@ python3 -m http.server 8000
 Any static host works (Vercel, GitHub Pages, Netlify): publish the repository
 root. Every hotel has its own shareable link (`…/#n123456`).
 
+## Install it on a phone
+
+The site is an installable web app, so there is no app store step. Open the
+published site (it must be on `https://`) on the phone, then:
+
+- **Android (Chrome)**: menu ⋮ → **Add to Home screen** → **Install**.
+- **iPhone (Safari)**: Share button → **Add to Home Screen**.
+
+It then opens full screen from its own icon and still opens without a
+connection, showing the saved hotel list. Map tiles, live updates and
+Street View need a connection.
+
 ## Settings
 
 `config.js` holds the settings: the map's starting view, the area to download
