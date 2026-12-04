@@ -76,14 +76,19 @@
     };
   }
 
-  // "open" | "closed" | "unclear" (hours listed but not understood) | "unknown" (no hours listed)
+  // Hotels the site owner has marked as fully booked (config.js).
+  var booked = {};
+  (cfg.FULLY_BOOKED || []).forEach(function (id) { booked[String(id).split("/").pop()] = true; });
+
+  // "booked" | "open" | "closed" | "unclear" (hours listed but not understood) | "unknown" (no hours listed)
   function status(h) {
+    if (booked[h.id]) return "booked";
     if (!h.hours) return "unknown";
     var now = localNow();
     var open = window.RentMapHours.isOpen(h.hours, now.day, now.minutes);
     return open === null ? "unclear" : open ? "open" : "closed";
   }
-  var STATUS_TEXT = { open: "Open now", closed: "Closed now", unclear: "See hours", unknown: "Hours not listed" };
+  var STATUS_TEXT = { open: "Open now", closed: "Closed now", booked: "Fully booked", unclear: "See hours", unknown: "Hours not listed" };
 
   function statusNode(h) {
     var s = status(h);
@@ -397,12 +402,14 @@
 
   function addMarker(h) {
     var icon = L.divIcon({ className: "pin-wrap", html: '<div class="pin"></div>', iconSize: [0, 0] });
-    var m = L.marker([h.lat, h.lng], { icon: icon, alt: h.name, keyboard: false });
+    var known = { open: 1, closed: 1, booked: 1 }[status(h)];
+    // Coloured pins sit above the grey ones so they are not buried in a crowd.
+    var m = L.marker([h.lat, h.lng], { icon: icon, alt: h.name, keyboard: false, zIndexOffset: known ? 500 : 0 });
     m.bindTooltip(h.name, { direction: "top", offset: [0, -10], className: "pin-tip" });
     m.on("add", function () {
       var node = m.getElement();
       node.classList.toggle("active", h.id === activeId);
-      node.classList.toggle("is-closed", status(h) === "closed");
+      node.dataset.status = status(h);
     });
     m.on("click", function () { openDetail(h.id); });
     markers[h.id] = m;
@@ -486,7 +493,7 @@
     sel.value = present[keep] ? keep : "";
   }
 
-  var RANK = { open: 0, unclear: 1, unknown: 1, closed: 2 };
+  var RANK = { open: 0, unclear: 1, unknown: 1, booked: 2, closed: 3 };
 
   function visible() {
     var q = $("q").value.trim().toLowerCase();
@@ -697,7 +704,8 @@
     emptyEl.hidden = true;
     detailEl.hidden = false;
     detailEl.scrollTop = 0;
-    back.focus();
+    $("side").scrollTop = 0;   // on phones the whole panel scrolls
+    back.focus({ preventScroll: true });
 
     if (!map.hasLayer(markers[id])) markers[id].addTo(map);
     move(function () { map.setView([h.lat, h.lng], Math.max(map.getZoom(), 16)); });

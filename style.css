@@ -7,6 +7,11 @@
   --grey-200: #e4e4e4;
   --grey-100: #f3f3f3;
   --white: #fff;
+  /* status colours: the only colour in the interface */
+  --open: #12a150;
+  --closed: #e02d2d;
+  --booked: #f5c400;
+  --unknown: #8c8c8c;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 6px 20px rgba(0, 0, 0, .08);
 }
@@ -247,11 +252,11 @@ h2, h3, p { margin: 0; }
   font-weight: 600;
 }
 .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--grey-500); white-space: nowrap; }
-.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--grey-500); }
-.status.open { color: var(--black); }
-.status.open::before { background: var(--black); border-color: var(--black); }
-.status.closed { color: var(--grey-700); text-decoration: line-through; }
-.status.closed::before { border-color: var(--grey-700); }
+.status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--unknown); }
+.status.open, .status.closed, .status.booked { color: var(--black); }
+.status.open::before { background: var(--open); }
+.status.closed::before { background: var(--closed); }
+.status.booked::before { background: var(--booked); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35); }
 
 .card h3 { font-size: 16px; line-height: 1.3; letter-spacing: -.01em; }
 .area { font-size: 13px; color: var(--grey-500); }
@@ -339,12 +344,13 @@ h2, h3, p { margin: 0; }
   box-shadow: 0 1px 5px rgba(0, 0, 0, .45);
   transition: transform .15s, background .15s, border-color .15s;
 }
-/* a hotel whose listed hours say it is closed right now */
-.pin-wrap.is-closed .pin { background: var(--grey-300); border-color: var(--grey-700); }
+.pin-wrap .pin { background: var(--unknown); }
+.pin-wrap[data-status="open"] .pin { background: var(--open); }
+.pin-wrap[data-status="closed"] .pin { background: var(--closed); }
+.pin-wrap[data-status="booked"] .pin { background: var(--booked); }
 .pin-wrap:hover .pin, .pin-wrap.active .pin {
   transform: translate(-50%, -50%) scale(1.6);
-  background: var(--white);
-  border: 4px solid var(--black);
+  border-color: var(--black);
 }
 .pin-wrap:hover, .pin-wrap.active { z-index: 1000 !important; }
 
@@ -366,6 +372,30 @@ h2, h3, p { margin: 0; }
 .leaflet-control-attribution { font-size: 11px; }
 .leaflet-control-attribution a { color: var(--black); }
 
+.legend {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 500;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  max-width: calc(100% - 70px);
+  margin: 0;
+  padding: 7px 12px;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+.legend li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: var(--unknown); box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
+.dot.open { background: var(--open); }
+.dot.closed { background: var(--closed); }
+.dot.booked { background: var(--booked); }
+
 .mapbtn {
   position: absolute;
   top: 12px;
@@ -384,16 +414,43 @@ h2, h3, p { margin: 0; }
 
 /* ---------- small screens ---------- */
 
+/* Phones and narrow windows: the map stays on top and everything under it
+   (place, search, filters, list) scrolls together, so the filters do not
+   stay pinned and eat the screen. */
 @media (max-width: 800px) {
   .top { padding: 10px 14px; gap: 10px; }
+  .brand { font-size: 18px; }
+  .note { padding: 6px 14px; font-size: 12px; }
   .layout { flex-direction: column-reverse; }
-  .side { width: 100%; flex: 1; border-right: 0; border-top: 1px solid var(--grey-200); }
-  .mapwrap { flex: none; height: 40vh; }
-  .mapbtn { font-size: 12px; padding: 6px 12px; }
+  .mapwrap { flex: none; height: 38vh; min-height: 220px; }
+  .side {
+    display: block;
+    width: 100%;
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-right: 0;
+    border-top: 1px solid var(--grey-200);
+  }
+  .filters { padding: 12px 14px; }
+  .list { overflow: visible; padding: 12px 14px 24px; }
+  .detail { overflow: visible; }
+  .selects { grid-template-columns: 1fr 1fr; }
+  .toggle { grid-column: 1 / -1; justify-content: center; }
+  .mapbtn { top: 10px; right: 10px; font-size: 12px; padding: 6px 12px; }
+  /* sits above the map credit line, which must stay visible */
+  .legend { left: 8px; bottom: 26px; padding: 5px 9px; gap: 2px 10px; font-size: 11px; max-width: calc(100% - 62px); }
+  .leaflet-control-attribution { font-size: 10px; }
 }
 
 @media (max-width: 520px) {
   .count { display: none; }
+  .region { font-size: 11px; padding: 2px 8px; }
+}
+
+@media (max-width: 360px) {
+  .selects, .facts { grid-template-columns: 1fr; }
+  .legend li:last-child { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

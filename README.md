@@ -1,7 +1,7 @@
 # RentMap
 
 Hotels, resorts and guest houses in Bulacan and other North Luzon cities, on a
-black-and-white map. The hotel list is loaded live from OpenStreetMap each
+black-and-white map with colour-coded pins. The hotel list is loaded live from OpenStreetMap each
 time the page is opened, so it follows the real map data instead of a fixed
 list.
 
@@ -31,6 +31,13 @@ It is a static site: no build step, no server code, no API key.
   and the current time in Manila. Many hotels have no hours recorded there;
   those show "Hours not listed" and are never claimed to be open. The
   **Open now** switch keeps only hotels whose hours say they are open.
+- **Map colours**: green = open now, red = closed now, yellow = fully
+  booked, grey = no opening hours recorded. The same colours mark each hotel
+  in the list.
+- **Fully booked**: no free data source reports this, so it is a hand-kept
+  list. Add a hotel's id to `FULLY_BOOKED` in `config.js` (the last part of
+  its link, e.g. `n123456`) and it turns yellow; remove it when rooms are
+  free again.
 - **Room availability and prices**: not available from any free, keyless
   source. **Check rooms and prices** opens Google's hotel search for that
   hotel, which shows current availability.
