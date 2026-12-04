@@ -8,16 +8,16 @@
  * Fields
  *   id         unique text id
  *   title      short name of the house
- *   area       neighbourhood / district
- *   address    street address shown to visitors (optional)
+ *   area       town or city in Bulacan (also used for the town filter)
+ *   address    barangay / street shown to visitors (optional)
  *   lat, lng   position of the house. In Google Maps: right-click the house
  *              and click the coordinates to copy them.
  *   heading    direction the Street View camera faces, 0-360 (0 = north,
  *              90 = east). Adjust until the house is in frame. Optional.
  *   photo      optional URL of your own photo. When set it is used instead
  *              of the Google Street View picture.
- *   rent       monthly rent, a number
- *   beds, baths, sqft
+ *   rent       monthly rent in pesos, a number
+ *   beds, baths, sqm (floor area in square metres)
  *   available  date the house is free, YYYY-MM-DD
  *   type       e.g. "House", "Townhouse", "Duplex"
  *   features   list of short strings
@@ -26,111 +26,20 @@
  */
 window.RENTMAP = {
   SAMPLE_DATA: true,
-  CURRENCY: "$",
+  CURRENCY: "₱",
+  REGION: "Bulacan, Philippines",
+  // Where the map opens when no house is selected: [lat, lng], zoom
+  HOME: { center: [14.85, 120.93], zoom: 11 },
   LISTINGS: [
-    {
-      id: "mission-1",
-      title: "Sunny two-bedroom house",
-      area: "Mission District",
-      address: "",
-      lat: 37.7599, lng: -122.4148, heading: 0,
-      rent: 3900, beds: 2, baths: 1, sqft: 980,
-      available: "2027-01-01",
-      type: "House",
-      features: ["Backyard", "Washer / dryer", "Pets considered"],
-      description: "Bright single-storey house on a quiet block, a short walk from shops, cafes and the 24th Street station.",
-      contact: ""
-    },
-    {
-      id: "noe-1",
-      title: "Family home with garage",
-      area: "Noe Valley",
-      address: "",
-      lat: 37.7502, lng: -122.4337, heading: 180,
-      rent: 5600, beds: 3, baths: 2, sqft: 1650,
-      available: "2027-01-15",
-      type: "House",
-      features: ["Garage", "Garden", "Dishwasher", "Near schools"],
-      description: "Three-bedroom family home with a private garden and a one-car garage on a tree-lined street.",
-      contact: ""
-    },
-    {
-      id: "sunset-1",
-      title: "Renovated house near the park",
-      area: "Inner Sunset",
-      address: "",
-      lat: 37.7625, lng: -122.4660, heading: 0,
-      rent: 4700, beds: 3, baths: 1.5, sqft: 1400,
-      available: "2026-12-20",
-      type: "House",
-      features: ["New kitchen", "Hardwood floors", "Street parking"],
-      description: "Recently renovated, two blocks from Golden Gate Park and the N tram line.",
-      contact: ""
-    },
-    {
-      id: "richmond-1",
-      title: "Large four-bedroom house",
-      area: "Richmond District",
-      address: "",
-      lat: 37.7800, lng: -122.4800, heading: 0,
-      rent: 6200, beds: 4, baths: 2.5, sqft: 2100,
-      available: "2027-02-01",
-      type: "House",
-      features: ["Garage", "Two living rooms", "Backyard", "Furnished option"],
-      description: "Spacious house suited to a large family or sharers, with a garage and a fenced backyard.",
-      contact: ""
-    },
-    {
-      id: "bernal-1",
-      title: "Hillside cottage",
-      area: "Bernal Heights",
-      address: "",
-      lat: 37.7430, lng: -122.4150, heading: 90,
-      rent: 3300, beds: 1, baths: 1, sqft: 720,
-      available: "2026-12-15",
-      type: "Cottage",
-      features: ["City view", "Deck", "Cats welcome"],
-      description: "Small detached cottage with a deck and open views, minutes from Cortland Avenue.",
-      contact: ""
-    },
-    {
-      id: "potrero-1",
-      title: "Modern townhouse",
-      area: "Potrero Hill",
-      address: "",
-      lat: 37.7605, lng: -122.4010, heading: 270,
-      rent: 5100, beds: 2, baths: 2, sqft: 1250,
-      available: "2027-01-10",
-      type: "Townhouse",
-      features: ["Roof terrace", "Garage", "Air conditioning"],
-      description: "Three-level townhouse with a roof terrace, quick access to the freeway and the waterfront.",
-      contact: ""
-    },
-    {
-      id: "haight-1",
-      title: "Victorian flat, upper floor",
-      area: "Haight-Ashbury",
-      address: "",
-      lat: 37.7700, lng: -122.4460, heading: 0,
-      rent: 4300, beds: 2, baths: 1, sqft: 1100,
-      available: "2027-03-01",
-      type: "Duplex",
-      features: ["Bay windows", "High ceilings", "Shared garden"],
-      description: "Upper unit of a classic Victorian with original details, one block from Haight Street.",
-      contact: ""
-    },
-    {
-      id: "excelsior-1",
-      title: "Affordable three-bedroom",
-      area: "Excelsior",
-      address: "",
-      lat: 37.7250, lng: -122.4300, heading: 180,
-      rent: 3600, beds: 3, baths: 1, sqft: 1200,
-      available: "2026-12-28",
-      type: "House",
-      features: ["Driveway", "Storage room", "Near bus lines"],
-      description: "Practical family house with a driveway and plenty of storage, close to Mission Street buses.",
-      contact: ""
-    }
+    {"id": "malolos-1", "title": "Two-bedroom bungalow near the Capitol", "area": "Malolos", "address": "Brgy. Mojon", "lat": 14.8433, "lng": 120.8114, "heading": 0, "rent": 14000, "beds": 2, "baths": 1, "sqm": 70, "available": "2027-01-01", "type": "Bungalow", "features": ["Gated lot", "Parking for 1 car", "Near Malolos Cathedral"], "description": "Single-storey house with a small front yard, a few minutes from the provincial capitol and MacArthur Highway.", "contact": ""},
+    {"id": "meycauayan-1", "title": "Townhouse close to NLEX", "area": "Meycauayan", "address": "Brgy. Malhacan", "lat": 14.7369, "lng": 120.9608, "heading": 0, "rent": 18000, "beds": 3, "baths": 2, "sqm": 95, "available": "2027-01-15", "type": "Townhouse", "features": ["Carport", "Near NLEX Meycauayan exit", "Water tank"], "description": "Two-storey townhouse suited to commuters, with quick access to NLEX and the city market.", "contact": ""},
+    {"id": "sjdm-1", "title": "Family house in a quiet subdivision", "area": "San Jose del Monte", "address": "Brgy. Muzon", "lat": 14.8139, "lng": 121.0453, "heading": 0, "rent": 12000, "beds": 3, "baths": 1, "sqm": 80, "available": "2026-12-20", "type": "House", "features": ["Subdivision guard", "Covered garage", "Near schools"], "description": "Three-bedroom family house inside a guarded subdivision, close to schools and the Muzon terminal.", "contact": ""},
+    {"id": "baliwag-1", "title": "Spacious four-bedroom house", "area": "Baliwag", "address": "Brgy. Bagong Nayon", "lat": 14.9547, "lng": 120.9003, "heading": 0, "rent": 25000, "beds": 4, "baths": 3, "sqm": 160, "available": "2027-02-01", "type": "House", "features": ["Two-car garage", "Garden", "Maid's room", "Air conditioning"], "description": "Large two-storey house with a garden and a two-car garage, near the Baliwag town centre.", "contact": ""},
+    {"id": "marilao-1", "title": "Affordable starter home", "area": "Marilao", "address": "Brgy. Loma de Gato", "lat": 14.7578, "lng": 120.9483, "heading": 0, "rent": 8500, "beds": 2, "baths": 1, "sqm": 48, "available": "2026-12-15", "type": "Rowhouse", "features": ["Near SM Marilao", "Tricycle terminal nearby"], "description": "Compact two-bedroom rowhouse, practical for a small family or a couple.", "contact": ""},
+    {"id": "santamaria-1", "title": "Modern house with terrace", "area": "Santa Maria", "address": "Brgy. Poblacion", "lat": 14.8183, "lng": 120.9563, "heading": 0, "rent": 20000, "beds": 3, "baths": 2, "sqm": 120, "available": "2027-01-10", "type": "House", "features": ["Roof terrace", "Carport", "Furnished option"], "description": "Newly built three-bedroom house with a roof terrace, walking distance to the town plaza.", "contact": ""},
+    {"id": "plaridel-1", "title": "Corner-lot bungalow", "area": "Plaridel", "address": "Brgy. Banga", "lat": 14.8872, "lng": 120.8572, "heading": 0, "rent": 13500, "beds": 2, "baths": 2, "sqm": 85, "available": "2027-03-01", "type": "Bungalow", "features": ["Corner lot", "Fruit trees", "Pets welcome"], "description": "Airy bungalow on a corner lot with a wide yard, near the Plaridel bypass road.", "contact": ""},
+    {"id": "bocaue-1", "title": "Riverside duplex unit", "area": "Bocaue", "address": "Brgy. Lolomboy", "lat": 14.7983, "lng": 120.9261, "heading": 0, "rent": 11000, "beds": 2, "baths": 1, "sqm": 60, "available": "2026-12-28", "type": "Duplex", "features": ["Balcony", "Shared gate", "Near Bocaue exit"], "description": "Upper unit of a duplex with a balcony, a short ride from the NLEX Bocaue exit.", "contact": ""},
+    {"id": "guiguinto-1", "title": "Garden house for a growing family", "area": "Guiguinto", "address": "Brgy. Tabang", "lat": 14.8333, "lng": 120.8833, "heading": 0, "rent": 16500, "beds": 3, "baths": 2, "sqm": 110, "available": "2027-01-20", "type": "House", "features": ["Large garden", "Carport", "Near Tabang exit"], "description": "Three-bedroom house surrounded by a garden, minutes from the Tabang interchange.", "contact": ""},
+    {"id": "pulilan-1", "title": "Farm-side country house", "area": "Pulilan", "address": "Brgy. Poblacion", "lat": 14.9019, "lng": 120.8494, "heading": 0, "rent": 9500, "beds": 2, "baths": 1, "sqm": 75, "available": "2026-12-10", "type": "House", "features": ["Wide yard", "Quiet street", "Deep well"], "description": "Simple country house with a wide yard on a quiet street near the Pulilan town proper.", "contact": ""}
   ]
 };
