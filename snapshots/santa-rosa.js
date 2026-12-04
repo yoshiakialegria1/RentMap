@@ -1,0 +1,43 @@
+/* Saved copy of the hotel list for this place, from OpenStreetMap.
+ * Shown until a live download answers. Data (c) OpenStreetMap contributors, ODbL. */
+(window.RENTMAP_SNAPSHOTS = window.RENTMAP_SNAPSHOTS || {})["santa-rosa"] = {
+  at: "2026-12-04T15:53:51Z",
+  elements: [
+    {"type":"node","id":2668191412,"lat":14.324246,"lon":121.113482,"tags":{"leisure":"resort","name":"Southpick Resort"}},
+    {"type":"node","id":3320437228,"lat":14.278966,"lon":121.123081,"tags":{"name":"Novotel","tourism":"motel"}},
+    {"type":"node","id":3507609517,"lat":14.328772,"lon":121.067949,"tags":{"name":"Asiatel Inn","tourism":"motel"}},
+    {"type":"node","id":4386508697,"lat":14.340813,"lon":121.059442,"tags":{"name":"Gamefarm","name:en":"Gamefarm","tourism":"guest_house"}},
+    {"type":"node","id":4712601189,"lat":14.338503,"lon":121.052592,"tags":{"name":"Foronda's residence","name:en":"Foronda's residence","tourism":"guest_house"}},
+    {"type":"node","id":4723612415,"lat":14.282205,"lon":121.121519,"tags":{"leisure":"resort","name":"South Country Garden"}},
+    {"type":"node","id":4777496021,"lat":14.316308,"lon":121.073805,"tags":{"name":"Baler ni Onang","name:en":"Baler ni Onang","tourism":"guest_house"}},
+    {"type":"node","id":4777496521,"lat":14.325368,"lon":121.066334,"tags":{"name":"Novatel Inc.","name:en":"Novatel Inc.","tourism":"hotel"}},
+    {"type":"node","id":4952536224,"lat":14.345455,"lon":121.084621,"tags":{"name":"Balai Katerina","name:en":"Balai Katerina","tourism":"hotel"}},
+    {"type":"node","id":4952566423,"lat":14.337733,"lon":121.082834,"tags":{"name":"Dy Viajero Transient","tourism":"hotel"}},
+    {"type":"node","id":5024313071,"lat":14.29596,"lon":121.113028,"tags":{"name":"La Joya de Sta. Rosa Clubhouse","tourism":"guest_house"}},
+    {"type":"node","id":5024314498,"lat":14.306952,"lon":121.101694,"tags":{"name":"Candy Inn Motel","tourism":"motel"}},
+    {"type":"node","id":6019115487,"lat":14.278028,"lon":121.070797,"tags":{"name":"Faidalan residence","tourism":"guest_house"}},
+    {"type":"node","id":7693223785,"lat":14.255892,"lon":121.064236,"tags":{"addr:housenumber":"Block 5 Lot 9","addr:street":"Saint Matthew Street","name":"Almeda Boarding House","tourism":"hostel"}},
+    {"type":"node","id":8813145517,"lat":14.329639,"lon":121.075651,"tags":{"addr:street":"General Malvar Street","name":"La Marimar Executive Inn","tourism":"motel"}},
+    {"type":"node","id":11138703411,"lat":14.318253,"lon":121.109128,"tags":{"name":"Sherinai Events Place","tourism":"hotel"}},
+    {"type":"node","id":11795410276,"lat":14.329444,"lon":121.08758,"tags":{"name":"Rain's Place","tourism":"hostel"}},
+    {"type":"node","id":12626117678,"lat":14.27415,"lon":121.135714,"tags":{"addr:city":"Cabuyao City","name":"Casita Eguia","tourism":"guest_house"}},
+    {"type":"node","id":12759474306,"lat":14.328362,"lon":121.065869,"tags":{"addr:city":"Biñan","addr:housenumber":"Blk 4 Lot 7","addr:street":"Soro-Soro Main Road","internet_access":"wlan","name":"My Tiny Comfy Corner","tourism":"guest_house"}},
+    {"type":"node","id":12852180135,"lat":14.297418,"lon":121.101851,"tags":{"addr:city":"Santa Rosa","addr:street":"Kabesang Moldes Street","name":"Oma's Travellers Lodge","tourism":"hotel"}},
+    {"type":"way","id":123846128,"lat":14.265067,"lon":121.076361,"tags":{"addr:city":"Santa Rosa","addr:street":"Santa Rosa-Tagaytay Road","name":"Asia-tel","tourism":"hotel","wheelchair":"no"}},
+    {"type":"way","id":146474892,"lat":14.318091,"lon":121.097662,"tags":{"name":"Mariposa","tourism":"hotel"}},
+    {"type":"way","id":146474903,"lat":14.32005,"lon":121.096864,"tags":{"name":"Golden Gate Inn","tourism":"hotel"}},
+    {"type":"way","id":185977003,"lat":14.301791,"lon":121.104215,"tags":{"name":"Calypso Resort Hotel","tourism":"hotel"}},
+    {"type":"way","id":185977013,"lat":14.301198,"lon":121.10471,"tags":{"name":"Happy King Inn & Apartelle","tourism":"hotel"}},
+    {"type":"way","id":208926015,"lat":14.270321,"lon":121.081712,"tags":{"addr:city":"Santa Rosa","addr:street":"Santa Rosa-Tagaytay Road","name":"El Cielito Hotel","tourism":"hotel"}},
+    {"type":"way","id":234216187,"lat":14.329344,"lon":121.071473,"tags":{"addr:city":"Biñan","addr:street":"General Malvar Street","name":"Star Bright Inn","tourism":"motel"}},
+    {"type":"way","id":234219272,"lat":14.329519,"lon":121.074759,"tags":{"addr:city":"Biñan","addr:street":"General Malvar Street","name":"Monalisa Inn","tourism":"motel"}},
+    {"type":"way","id":271048033,"lat":14.313528,"lon":121.085127,"tags":{"name":"Clubhouse","tourism":"guest_house"}},
+    {"type":"way","id":283039200,"lat":14.257821,"lon":121.067866,"tags":{"addr:city":"Santa Rosa","name":"Technopark Hotel","tourism":"hotel"}},
+    {"type":"way","id":319098738,"lat":14.322674,"lon":121.116934,"tags":{"addr:city":"Santa Rosa","name":"Dictado Resort 3","tourism":"guest_house"}},
+    {"type":"way","id":335395067,"lat":14.305748,"lon":121.102166,"tags":{"name":"Silver Star Inn","tourism":"motel"}},
+    {"type":"way","id":350213118,"lat":14.267008,"lon":121.07943,"tags":{"addr:city":"Santa Rosa","addr:street":"Santa Rosa-Tagaytay Road","name":"Hotel Sogo Sta. Rosa-Tagaytay","tourism":"hotel"}},
+    {"type":"way","id":427187489,"lat":14.264457,"lon":121.103415,"tags":{"addr:city":"Santa Rosa","addr:housenumber":"B21 L46","addr:street":"Macopa","email":"madievalencia@gmail.com","internet_access":"wlan","name":"Madie's Place","opening_hours":"Mo-Su 10:00-22:00","phone":"+639063809495","tourism":"guest_house","website":"https://www.facebook.com/Madiesplace"}},
+    {"type":"way","id":533076371,"lat":14.291431,"lon":121.116485,"tags":{"name":"Golden City Clubhouse","tourism":"guest_house"}},
+    {"type":"way","id":758515415,"lat":14.267454,"lon":121.125738,"tags":{"name":"Angelina's Travel Inn","tourism":"motel"}}
+  ]
+};

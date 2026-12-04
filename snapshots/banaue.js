@@ -1,0 +1,43 @@
+/* Saved copy of the hotel list for this place, from OpenStreetMap.
+ * Shown until a live download answers. Data (c) OpenStreetMap contributors, ODbL. */
+(window.RENTMAP_SNAPSHOTS = window.RENTMAP_SNAPSHOTS || {})["banaue"] = {
+  at: "2026-12-04T15:49:51Z",
+  elements: [
+    {"type":"node","id":1278931497,"lat":16.913913,"lon":121.063445,"tags":{"name":"Ilob Village Inn","tourism":"guest_house"}},
+    {"type":"node","id":1334329325,"lat":16.91219,"lon":121.060933,"tags":{"addr:town":"Banaue","name":"People's Lodge and Restaurant, Meine Unterkunft","tourism":"hotel"}},
+    {"type":"node","id":1334329329,"lat":16.912249,"lon":121.060799,"tags":{"addr:city":"Banaue","name":"Greenview","tourism":"hotel"}},
+    {"type":"node","id":3261098682,"lat":16.911622,"lon":121.060316,"tags":{"name":"Banaue View Inn","tourism":"hotel"}},
+    {"type":"node","id":3884199037,"lat":16.904653,"lon":121.060199,"tags":{"name":"Las Vegas Lodge & Restaurant","tourism":"motel"}},
+    {"type":"node","id":4518485147,"lat":16.912552,"lon":121.060577,"tags":{"name":"Stairway","tourism":"hostel"}},
+    {"type":"node","id":4538509998,"lat":16.912005,"lon":121.061297,"tags":{"email":"koreenguesthouse@yahoo.com","name":"KOREEN GUEST HOUSE","name:en":"KOREEN GUEST HOUSE","opening_hours":"24/7","phone":"+63 927 648 7718","tourism":"guest_house"}},
+    {"type":"node","id":4642088990,"lat":16.926256,"lon":121.053107,"tags":{"name":"Hiwang Native House Inn","name:en":"Hiwang Native House Inn","tourism":"guest_house"}},
+    {"type":"node","id":4687760002,"lat":16.914482,"lon":121.06045,"tags":{"internet_access":"wlan","name":"Randy's Brookside","name:en":"Randy's Brookside","tourism":"guest_house"}},
+    {"type":"node","id":4701776489,"lat":16.914052,"lon":121.057528,"tags":{"internet_access":"wlan","name":"Terraceville Inn","name:en":"Terraceville Inn","tourism":"hostel"}},
+    {"type":"node","id":4706390807,"lat":16.911941,"lon":121.060674,"tags":{"name":"Uyami's Green View Lodge","name:en":"Uyami's Green View Lodge","tourism":"hotel"}},
+    {"type":"node","id":4716431692,"lat":16.909699,"lon":121.061259,"tags":{"addr:street":"Nueva Vizcaya - Ifugao - Mountain Province Road","email":"pinkbanauehostel@gmail.com","internet_access":"wlan","name":"Pink Hostel","name:en":"Pink Hostel","opening_hours":"Mo-Su 06:00-23:00","phone":"+63 927 494 7734","tourism":"hostel"}},
+    {"type":"node","id":4848433221,"lat":16.912255,"lon":121.071014,"tags":{"internet_access":"wlan","name":"Banaue greenfield inn","name:en":"Banaue greenfield inn","tourism":"guest_house"}},
+    {"type":"node","id":4873309721,"lat":16.91223,"lon":121.071028,"tags":{"name":"Banaue Greenfields Inn & Restaurant","name:en":"Banaue Greenfields Inn & Restaurant","tourism":"hostel"}},
+    {"type":"node","id":5015936521,"lat":16.911836,"lon":121.061015,"tags":{"name":"Querencia Hotel","name:en":"Querencia Hotel","tourism":"hotel"}},
+    {"type":"node","id":5156391021,"lat":16.913238,"lon":121.065063,"tags":{"internet_access":"wlan","name":"Rice Homestay","tourism":"guest_house"}},
+    {"type":"node","id":5301705424,"lat":16.912903,"lon":121.065732,"tags":{"name":"Pagada Residences","tourism":"guest_house"}},
+    {"type":"node","id":5463888821,"lat":16.913262,"lon":121.065394,"tags":{"internet_access":"wlan","name":"Natures't Mist","tourism":"hostel"}},
+    {"type":"node","id":5568891121,"lat":16.9072,"lon":121.06332,"tags":{"addr:city":"Banaue","name":"Banaue Evergreen Hotel","restaurant":"yes","tourism":"hotel"}},
+    {"type":"node","id":10171805417,"lat":16.912934,"lon":121.065585,"tags":{"name":"Bogah Homestay","tourism":"guest_house"}},
+    {"type":"node","id":10701724707,"lat":16.912208,"lon":121.060831,"tags":{"name":"Uyami's Green View","tourism":"hotel"}},
+    {"type":"node","id":11135518943,"lat":16.912752,"lon":121.059861,"tags":{"name":"7th's Heaven","tourism":"guest_house"}},
+    {"type":"node","id":11921777241,"lat":16.914527,"lon":121.057995,"tags":{"internet_access":"yes","name":"Sunrise","tourism":"hotel"}},
+    {"type":"node","id":12725114478,"lat":16.913605,"lon":121.059553,"tags":{"name":"Cool Breeze","tourism":"guest_house"}},
+    {"type":"node","id":12725122524,"lat":16.912241,"lon":121.060255,"tags":{"name":"Transient House","phone":"+639674068316","tourism":"guest_house"}},
+    {"type":"node","id":12977048501,"lat":16.907796,"lon":121.060274,"tags":{"name":"Banaue Glass Cabins","tourism":"guest_house"}},
+    {"type":"node","id":12977060303,"lat":16.934517,"lon":121.05575,"tags":{"addr:street":"Sitio Patilong","bar":"yes","internet_access":"wlan","name":"Banaue Grandview Hotel","smoking":"no","tourism":"hotel"}},
+    {"type":"node","id":14418680501,"lat":16.929329,"lon":121.054972,"tags":{"name":"dad’s place","tourism":"hotel"}},
+    {"type":"way","id":244910416,"lat":16.911937,"lon":121.061904,"tags":{"addr:city":"Banaue","name":"SANAFE Lodge and Restaurant","phone":"+63 (74) 386 4085","tourism":"hostel","website":"http://www.sanafelodge.com"}},
+    {"type":"way","id":245018917,"lat":16.907924,"lon":121.064637,"tags":{"name":"Youth Hostel","tourism":"hostel"}},
+    {"type":"way","id":245020461,"lat":16.90664,"lon":121.065202,"tags":{"name":"Banaue Hotel","tourism":"hotel"}},
+    {"type":"way","id":245020870,"lat":16.910691,"lon":121.060238,"tags":{"addr:city":"Banaue","addr:street":"Nueva Vizcaya - Ifugao - Mountain Province Road","name":"Spring Village Inn","tourism":"hostel"}},
+    {"type":"way","id":245021430,"lat":16.913915,"lon":121.059172,"tags":{"name":"Banaue Homestay","tourism":"guest_house"}},
+    {"type":"way","id":245021496,"lat":16.914197,"lon":121.057882,"tags":{"name":"Terrace Ville Inn","tourism":"motel"}},
+    {"type":"way","id":255674792,"lat":16.912784,"lon":121.060405,"tags":{"addr:city":"Banaue","name":"Banaue Halfway Lodge and Restaurant","tourism":"hotel"}},
+    {"type":"way","id":256399978,"lat":16.904692,"lon":121.059972,"tags":{"addr:city":"Banaue","addr:street":"Nueva Vizcaya-Ifugao-Mountain Province Highway","name":"Last Vegas Lodge and Restaurant","tourism":"hostel"}}
+  ]
+};

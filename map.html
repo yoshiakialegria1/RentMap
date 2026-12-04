@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RentMap — hotels in Luzon on a map</title>
+<meta name="description" content="Hotels, resorts and guest houses across Luzon on a live map, with open-now colours, prices, details, Street View and a 3D buildings view.">
+<meta name="theme-color" content="#0a4f55">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="RentMap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="app">
+<header class="top">
+  <a class="brand" href="index.html" aria-label="RentMap home">
+    <svg class="mark" viewBox="90 50 332 436" aria-hidden="true"><path fill-rule="evenodd" d="M256 470C256 470 106 330 106 216a150 150 0 1 1 300 0C406 330 256 470 256 470ZM256 112 352 196H326V300H186V196H160ZM234 236H278V300H234Z"/></svg>
+    <span>RentMap</span>
+  </a>
+  <p class="region" id="region"></p>
+  <p class="count" id="count" aria-live="polite"></p>
+</header>
+
+<p class="note">
+  <span id="updated">Loading live hotel data…</span>
+  <button type="button" class="linkbtn" id="refresh" hidden>Refresh</button>
+</p>
+
+<main class="layout">
+  <aside class="side" id="side">
+    <form class="filters" id="filters" onsubmit="return false">
+      <label class="place">
+        <span class="sr">Place</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5Z"/></svg>
+        <select id="area"></select>
+      </label>
+
+      <div class="searchrow">
+        <label class="search">
+          <span class="sr">Search hotels</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg>
+          <input type="search" id="q" placeholder="Search hotels…" autocomplete="off">
+        </label>
+        <button type="button" class="morebtn" id="more-btn" aria-expanded="false" aria-controls="more">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+          <span class="label">Filters</span>
+          <span class="badge" id="more-count" hidden></span>
+        </button>
+      </div>
+
+      <div class="more" id="more" hidden>
+        <label class="field">
+          <span>Type</span>
+          <select id="type"><option value="">Any</option></select>
+        </label>
+        <label class="field">
+          <span>Sort by</span>
+          <select id="sort">
+            <option value="open">Open first</option>
+            <option value="name">Name A–Z</option>
+            <option value="price">Lowest price</option>
+            <option value="stars">Most stars</option>
+          </select>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="open-only">
+          <span>Only show hotels that are open now</span>
+        </label>
+      </div>
+
+      <div class="townrow">
+        <button type="button" class="arrow" id="towns-prev" aria-label="Show earlier towns" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+        </button>
+        <div class="chips" id="towns" role="group" aria-label="Town"></div>
+        <button type="button" class="arrow" id="towns-next" aria-label="Show more towns" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <ul class="list" id="list"></ul>
+    <div class="empty" id="empty" hidden>
+      <p id="empty-text"></p>
+      <button type="button" class="btn ghost" id="empty-action"></button>
+    </div>
+
+    <section class="detail" id="detail" hidden aria-live="polite"></section>
+  </aside>
+
+  <div class="mapwrap">
+    <div class="map" id="map" role="application" aria-label="Map of hotels"></div>
+    <div class="map" id="map3d" role="application" aria-label="3D map of hotels and buildings" hidden></div>
+
+    <div class="viewswitch" role="group" aria-label="Map view">
+      <button type="button" id="view-2d" aria-pressed="true">2D</button>
+      <button type="button" id="view-3d" aria-pressed="false">3D buildings</button>
+    </div>
+    <p class="maphint" id="maphint" hidden></p>
+
+    <ul class="legend" aria-label="Map colours">
+      <li><i class="dot open"></i>Open</li>
+      <li><i class="dot closed"></i>Closed</li>
+      <li><i class="dot booked"></i>Fully booked</li>
+      <li><i class="dot unknown"></i>Hours not listed</li>
+    </ul>
+    <button type="button" class="mapbtn" id="home">Show all</button>
+  </div>
+</main>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="config.js"></script>
+<script src="hours.js"></script>
+<script src="app.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
+  }
+</script>
+</body>
+</html>

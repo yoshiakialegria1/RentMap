@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RentMap">
-  <rect width="512" height="512" fill="#0a0a0a"/>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a4f55"/><stop offset=".55" stop-color="#0e7272"/><stop offset="1" stop-color="#1795a8"/></linearGradient></defs>
+  <rect width="512" height="512" fill="url(#g)"/>
   <path fill="#fff" fill-rule="evenodd" transform="translate(51.200 41.600) scale(.8)" d="M256 470C256 470 106 330 106 216a150 150 0 1 1 300 0C406 330 256 470 256 470ZM256 112 352 196H326V300H186V196H160ZM234 236H278V300H234Z"/>
+  <path fill="#ff8a3d" transform="translate(51.200 41.600) scale(.8)" d="M234 236H278V300H234Z"/>
 </svg>
