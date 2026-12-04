@@ -21,6 +21,12 @@ window.RENTMAP = {
   // The Refresh button always downloads a new one.
   CACHE_MINUTES: 30,
 
+  // Hotels to show as "Fully booked" (yellow on the map). No free data source
+  // reports room availability, so this list is kept by hand: put the hotel's
+  // id here, the last part of its link. For ".../#baguio/n123456" write
+  // "n123456". Remove it when rooms are free again.
+  FULLY_BOOKED: [],
+
   // Google Maps API key for the Street View pictures (Maps Embed API).
   // Leave empty to use the keyless embed. See the README for how to get one.
   GOOGLE_MAPS_API_KEY: "",
