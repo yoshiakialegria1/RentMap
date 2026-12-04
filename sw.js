@@ -7,7 +7,7 @@
  * copy is used when the network is unavailable. Map tiles, hotel data and
  * Google content are left to the browser.
  */
-var CACHE = "rentmap-shell-v1";
+var CACHE = "rentmap-shell-v2";
 var SHELL = [
   "./",
   "index.html",
@@ -19,7 +19,8 @@ var SHELL = [
   "manifest.webmanifest",
   "vendor/leaflet/leaflet.js",
   "vendor/leaflet/leaflet.css",
-  "icons/icon-192.png"
+  "icons/icon-192.png",
+  "icons/icon.svg"
 ];
 
 self.addEventListener("install", function (event) {
