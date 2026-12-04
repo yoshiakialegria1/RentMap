@@ -2,9 +2,29 @@
   "use strict";
 
   var cfg = window.RENTMAP || {};
-  var home = cfg.HOME || { center: [14.88, 120.93], zoom: 11 };
-  var towns = cfg.TOWNS || [];
-  var CACHE_KEY = "rentmap-hotels-v2";
+  var CACHE_KEY = "rentmap-hotels-v3";
+
+  // Places the visitor can choose. Bulacan is a whole province with its own
+  // outline and towns; the others are cities, each a box around its centre.
+  var AREAS = [{
+    id: "bulacan",
+    name: "Bulacan",
+    bbox: cfg.BBOX || [14.66, 120.68, 15.27, 121.38],
+    home: cfg.HOME || { center: [14.88, 120.93], zoom: 11 },
+    boundary: cfg.BOUNDARY || [],
+    towns: cfg.TOWNS || []
+  }].concat((cfg.CITIES || []).map(function (c) {
+    return {
+      id: c.id, name: c.name, bbox: c.bbox,
+      home: { center: c.center, zoom: c.zoom || 13 },
+      boundary: [],
+      towns: c.towns || [[c.name, c.center[0], c.center[1]]]
+    };
+  }));
+  function areaById(id) { return AREAS.filter(function (a) { return a.id === id; })[0]; }
+
+  // The place being shown. setArea() fills these in.
+  var area = AREAS[0], home = area.home, towns = area.towns, boundary = area.boundary;
   // Public OpenStreetMap data servers, tried in order. They are often busy, so
   // the page never depends on any one of them answering.
   var OVERPASS = [
@@ -12,7 +32,6 @@
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     "https://overpass.private.coffee/api/interpreter"
   ];
-  var boundary = cfg.BOUNDARY || [];
   var TYPES = { hotel: "Hotel", resort: "Resort", guest_house: "Guest house", motel: "Motel", hostel: "Hostel" };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -24,7 +43,6 @@
   var activeId = null;
   var town = "";
 
-  $("region").textContent = cfg.REGION || "";
 
   /* ---------- helpers ---------- */
 
@@ -83,7 +101,9 @@
     }
     return "https://www.google.com/maps?layer=c&cbll=" + coords(h) + "&cbp=11,0,0,0,0&output=svembed";
   }
-  function searchText(h) { return h.name + ", " + h.town + ", Bulacan"; }
+  function searchText(h) {
+    return h.name + ", " + h.town + (area.id === "bulacan" ? ", Bulacan" : "") + ", Philippines";
+  }
   function googleMapsLink(h) {
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(searchText(h));
   }
@@ -105,8 +125,11 @@
     return best;
   }
 
-  // Is the point inside the province outline? (ray casting)
+  // Is the point inside the chosen place: its box and, for the province, its
+  // outline (ray casting)?
   function inProvince(lat, lng) {
+    var b = area.bbox;
+    if (lat < b[0] || lat > b[2] || lng < b[1] || lng > b[3]) return false;
     if (boundary.length < 3) return true;
     var inside = false;
     for (var i = 0, j = boundary.length - 1; i < boundary.length; j = i++) {
@@ -123,7 +146,7 @@
     if (named) {
       for (var i = 0; i < towns.length; i++) if (plain(towns[i][0]) === named) return towns[i][0];
     }
-    return nearestTown(lat, lng) || "Bulacan";
+    return nearestTown(lat, lng) || area.name;
   }
 
   function featuresOf(tags) {
@@ -179,7 +202,7 @@
   }
 
   function query() {
-    var box = "(" + (cfg.BBOX || [14.66, 120.68, 15.27, 121.38]).join(",") + ")";
+    var box = "(" + area.bbox.join(",") + ")";
     return "[out:json][timeout:40];(" +
       'nwr["tourism"~"^(hotel|resort|guest_house|motel|hostel)$"]["name"]' + box + ";" +
       'nwr["leisure"="resort"]["name"]' + box + ";" +
@@ -222,9 +245,11 @@
     });
   }
 
+  function cacheKey() { return CACHE_KEY + ":" + area.id; }
+
   function readCache() {
     try {
-      var c = JSON.parse(localStorage.getItem(CACHE_KEY));
+      var c = JSON.parse(localStorage.getItem(cacheKey()));
       if (c && Array.isArray(c.items) && c.items.length && Date.now() - c.at < (cfg.CACHE_MINUTES || 30) * 60000) return c;
     } catch (e) { /* no usable cache */ }
     return null;
@@ -233,44 +258,109 @@
   function clock(at) { return new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
   function day(at) { return new Date(at).toLocaleDateString([], { year: "numeric", month: "short", day: "numeric" }); }
 
-  var saved = (function () {
-    var snap = window.RENTMAP_SNAPSHOT;
-    return snap && Array.isArray(snap.elements) ? { at: snap.at, items: toHotels(snap.elements) } : { at: "", items: [] };
-  })();
-  var loading = false;
+  // Saved copies live in snapshots/<place>.js and are fetched when a place is
+  // first chosen. Resolves either way; a missing file just means no saved copy.
+  var snapshotRequests = {};
+  function loadSnapshot(id) {
+    if (!snapshotRequests[id]) {
+      snapshotRequests[id] = new Promise(function (resolve) {
+        if ((window.RENTMAP_SNAPSHOTS || {})[id]) { resolve(); return; }
+        var s = document.createElement("script");
+        s.src = "snapshots/" + id + ".js";
+        s.onload = s.onerror = function () { resolve(); };
+        document.head.appendChild(s);
+      });
+    }
+    return snapshotRequests[id];
+  }
+
+  var saved = { at: "", items: [] };   // saved copy for the current place
+  var ticket = 0;                      // goes up on every load, so late answers for an earlier place are dropped
 
   function load(force) {
+    var mine = ++ticket;
     var cached = !force && readCache();
     if (cached) {
       show(cached.items);
       setNote("Live from OpenStreetMap · updated " + clock(cached.at), true);
       return;
     }
-    if (loading) return;
-    loading = true;
 
-    // Show the saved list straight away; the live download replaces it.
-    if (!hotels.length && saved.items.length) show(saved.items);
-    if (!hotels.length) message("Loading hotels from OpenStreetMap…");
+    if (!hotels.length) message("Loading hotels in " + area.name + "…");
     setNote(hotels.length ? "Checking OpenStreetMap for updates…" : "Loading live hotel data…", false);
 
+    // Show the saved list as soon as it arrives; the live download replaces it.
+    loadSnapshot(area.id).then(function () {
+      if (mine !== ticket || hotels.length) return;
+      var snap = (window.RENTMAP_SNAPSHOTS || {})[area.id];
+      saved = snap && Array.isArray(snap.elements) ? { at: snap.at, items: toHotels(snap.elements) } : { at: "", items: [] };
+      if (saved.items.length) {
+        show(saved.items);
+        setNote("Checking OpenStreetMap for updates…", false);
+      }
+    });
+
     download().then(function (items) {
-      loading = false;
+      if (mine !== ticket) return;
       var at = Date.now();
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: at, items: items })); } catch (e) { /* storage full or off */ }
+      try { localStorage.setItem(cacheKey(), JSON.stringify({ at: at, items: items })); } catch (e) { /* storage full or off */ }
       show(items);
       setNote("Live from OpenStreetMap · updated " + clock(at), true);
     }, function () {
-      loading = false;
-      if (hotels.length) {
-        setNote(hotels === saved.items
-          ? "Live update unavailable — showing the list saved on " + day(saved.at) + "."
-          : "Could not refresh — showing the earlier list.", true);
-      } else {
-        setNote("Live hotel data could not be loaded.", true);
-        message("The hotel list could not be loaded. The map data service may be busy.", "Try again", function () { load(true); });
-      }
+      if (mine !== ticket) return;
+      // The saved copy may still be on its way; decide once it has settled.
+      loadSnapshot(area.id).then(function () {
+        if (mine !== ticket) return;
+        if (hotels.length) {
+          setNote(hotels === saved.items
+            ? "Live update unavailable — showing the list saved on " + day(saved.at) + "."
+            : "Could not refresh — showing the earlier list.", true);
+        } else {
+          setNote("Live hotel data could not be loaded.", true);
+          message("The hotel list could not be loaded. The map data service may be busy.", "Try again", function () { load(true); });
+        }
+      });
     });
+  }
+
+  // Switch to another place: clear what is on screen, move the map, load.
+  function setArea(id, hotelId) {
+    area = areaById(id) || AREAS[0];
+    home = area.home; towns = area.towns; boundary = area.boundary;
+
+    activeId = null;
+    detailEl.hidden = true;
+    detailEl.textContent = "";
+    filtersEl.hidden = false;
+    Object.keys(markers).forEach(function (k) { map.removeLayer(markers[k]); });
+    markers = {};
+    hotels = [];
+    saved = { at: "", items: [] };
+    town = "";
+    wanted = hotelId || "";
+    $("q").value = "";
+
+    $("area").value = area.id;
+    $("region").textContent = area.name + ", Philippines";
+    $("home").textContent = "Show all of " + area.name;
+    document.title = "RentMap " + area.name + " — hotels on a map";
+    setHash(hotelId);
+    buildTownChips();
+    countEl.textContent = "";
+    map.setView(home.center, home.zoom, { animate: false });
+    load(false);
+  }
+
+  // Address bar: "#baguio" for a place, "#baguio/n123" for a hotel in it.
+  var wanted = "";
+  function setHash(hotelId) {
+    var hash = hotelId ? "#" + area.id + "/" + hotelId : area === AREAS[0] ? "" : "#" + area.id;
+    if (location.hash !== hash) history.replaceState(null, "", hash || location.pathname + location.search);
+  }
+  function readHash() {
+    var parts = decodeURIComponent(location.hash.slice(1)).split("/");
+    if (areaById(parts[0])) return { area: parts[0], hotel: parts[1] || "" };
+    return { area: AREAS[0].id, hotel: parts[0] || "" };   // older links were "#n123"
   }
 
   function setNote(text, canRefresh) {
@@ -289,10 +379,9 @@
 
     buildTownChips();
     buildTypeOptions();
-    var want = location.hash.slice(1);
     if (activeId && markers[activeId]) { renderList(false); return; }
     if (activeId) leaveDetail();
-    if (first && want && markers[want]) { renderList(false); openDetail(want); }
+    if (wanted && markers[wanted]) { var id = wanted; wanted = ""; renderList(false); openDetail(id); }
     else renderList(first);
   }
 
@@ -364,6 +453,7 @@
     hotels.forEach(function (h) { counts[h.town] = (counts[h.town] || 0) + 1; });
     var names = Object.keys(counts).sort();
     if (names.indexOf(town) === -1) town = "";
+    document.querySelector(".townrow").hidden = names.length < 2;
 
     townsEl.textContent = "";
     [""].concat(names).forEach(function (name) {
@@ -611,7 +701,7 @@
 
     if (!map.hasLayer(markers[id])) markers[id].addTo(map);
     move(function () { map.setView([h.lat, h.lng], Math.max(map.getZoom(), 16)); });
-    if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+    setHash(id);
   }
 
   function leaveDetail() {
@@ -619,7 +709,7 @@
     detailEl.hidden = true;
     detailEl.textContent = "";
     filtersEl.hidden = false;
-    history.replaceState(null, "", location.pathname + location.search);
+    setHash("");
   }
 
   function closeDetail() {
@@ -641,10 +731,20 @@
     if (activeId) closeDetail();
     goHome();
   });
+  var areaSel = $("area");
+  AREAS.forEach(function (a) {
+    var o = el("option", null, a.name);
+    o.value = a.id;
+    areaSel.appendChild(o);
+  });
+  areaSel.addEventListener("change", function () { setArea(areaSel.value); });
+
   window.addEventListener("hashchange", function () {
-    var id = location.hash.slice(1);
-    if (id && markers[id]) openDetail(id); else if (activeId) closeDetail();
+    var want = readHash();
+    if (want.area !== area.id) { setArea(want.area, want.hotel); return; }
+    if (want.hotel && markers[want.hotel]) openDetail(want.hotel); else if (activeId) closeDetail();
   });
 
-  load(false);
+  var start = readHash();
+  setArea(start.area, start.hotel);
 })();

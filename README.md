@@ -1,8 +1,15 @@
 # RentMap
 
-Hotels, resorts and guest houses in Bulacan, Philippines, on a black-and-white
-map. The hotel list is loaded live from OpenStreetMap each time the page is
-opened, so it follows the real map data instead of a fixed list.
+Hotels, resorts and guest houses in Bulacan and other North Luzon cities, on a
+black-and-white map. The hotel list is loaded live from OpenStreetMap each
+time the page is opened, so it follows the real map data instead of a fixed
+list.
+
+The **Place** menu switches between Bulacan (the whole province, the default)
+and fifteen cities: Baguio, Angeles and Clark, San Fernando (Pampanga),
+Olongapo and Subic, Tarlac City, Cabanatuan, Dagupan, San Fernando and San
+Juan (La Union), Vigan, Laoag, Tuguegarao, Santiago (Isabela), Baler, Balanga
+and Alaminos. Each place is loaded only when it is chosen.
 
 For each hotel the page shows its type, town, an open-now status, opening
 hours, phone, stars, rooms and features where the map data has them, a Google
@@ -17,8 +24,8 @@ It is a static site: no build step, no server code, no API key.
   Overpass API servers) on each visit. A visitor's browser reuses the list
   for 30 minutes; the **Refresh** link downloads a new one.
 - **When the live download fails**: those public servers are often busy. The
-  page therefore shows a saved copy of the list (`hotels-snapshot.js`)
-  straight away and replaces it when a server answers. If none does, the
+  page therefore shows a saved copy of the list (one file per place in
+  `snapshots/`) straight away and replaces it when a server answers. If none does, the
   saved copy stays and the bar under the header says which date it is from.
 - **Open now**: worked out from the hotel's `opening_hours` in OpenStreetMap
   and the current time in Manila. Many hotels have no hours recorded there;
@@ -42,7 +49,8 @@ python3 -m http.server 8000
 ## Put it online
 
 Any static host works (Vercel, GitHub Pages, Netlify): publish the repository
-root. Every hotel has its own shareable link (`…/#n123456`).
+root. Every place and hotel has its own shareable link (`…/#baguio`,
+`…/#baguio/n123456`).
 
 ## Install it on a phone
 
@@ -58,9 +66,12 @@ Street View need a connection.
 
 ## Settings
 
-`config.js` holds the settings: the map's starting view, the area to download
-(`BBOX`) and the province outline that trims it (`BOUNDARY`), the time zone,
-how long the list is reused, and the town centres. A hotel is listed under the town named in
+`config.js` holds the settings: the Bulacan map's starting view, the area to
+download (`BBOX`) and the province outline that trims it (`BOUNDARY`), the
+other cities in the Place menu (`CITIES`), the time zone, how long the list is
+reused, and the town centres. To add a city, add an entry to `CITIES` with an
+id, a name, its centre and a box around it; it works without a saved copy,
+which only serves as a fallback. A hotel is listed under the town named in
 its OpenStreetMap address, or otherwise under the nearest town centre, so a
 hotel near a boundary can appear under the neighbouring town.
 

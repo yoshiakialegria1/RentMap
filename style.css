@@ -115,6 +115,22 @@ h2, h3, p { margin: 0; }
   border-bottom: 1px solid var(--grey-200);
 }
 
+.place { display: flex; align-items: center; gap: 10px; }
+.place span { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--grey-500); }
+.place select {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--black);
+  border-radius: 10px;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 700;
+  cursor: pointer;
+}
+.place select option { background: var(--white); color: var(--black); font-weight: 400; }
+.townrow[hidden] { display: none; }
+
 .search { position: relative; display: block; }
 .search svg {
   position: absolute; left: 13px; top: 50%; width: 18px; height: 18px; margin-top: -9px;

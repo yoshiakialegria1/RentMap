@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RentMap Bulacan — hotels on a map</title>
-<meta name="description" content="Hotels, resorts and guest houses in Bulacan on a live map, with open-now status, details and a Google Street View picture.">
+<title>RentMap — hotels in North Luzon on a map</title>
+<meta name="description" content="Hotels, resorts and guest houses in Bulacan and other North Luzon cities on a live map, with open-now status, details and a Google Street View picture.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -31,6 +31,11 @@
 <main class="layout">
   <aside class="side" id="side">
     <form class="filters" id="filters" onsubmit="return false">
+      <label class="place">
+        <span>Place</span>
+        <select id="area"></select>
+      </label>
+
       <label class="search">
         <span class="sr">Search hotels</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg>
@@ -77,14 +82,14 @@
   </aside>
 
   <div class="mapwrap">
-    <div class="map" id="map" role="application" aria-label="Map of hotels in Bulacan"></div>
+    <div class="map" id="map" role="application" aria-label="Map of hotels"></div>
     <button type="button" class="mapbtn" id="home">Show all of Bulacan</button>
   </div>
 </main>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="config.js"></script>
-<script src="hotels-snapshot.js"></script>
+<script src="snapshots/bulacan.js"></script>
 <script src="hours.js"></script>
 <script src="app.js"></script>
 <script>
