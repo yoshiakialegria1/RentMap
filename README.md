@@ -35,6 +35,21 @@ them with real houses and set `SAMPLE_DATA: false` to hide the notice.
   90 = east). Adjust it until the house is in frame.
 - `photo`: optional URL of your own picture, used instead of Street View.
 
+## Google Maps API key (optional)
+
+The map itself (Leaflet + OpenStreetMap) needs no key. The Street View
+pictures work without one too, but through an embed Google does not
+guarantee. For the official, supported pictures add a key:
+
+1. In the [Google Cloud console](https://console.cloud.google.com/google/maps-apis)
+   create a project and enable the **Maps Embed API** (it is free of charge).
+2. Create an API key under **Credentials**.
+3. Restrict the key: **Website restrictions** → your site address (for
+   example `https://YOUR-NAME.github.io/*`), and **API restrictions** →
+   Maps Embed API only. The key is visible to anyone who opens the site, so
+   these restrictions are what keep others from using it.
+4. Paste it into `GOOGLE_MAPS_API_KEY` in `listings.js`.
+
 ## Credits
 
 Map by [Leaflet](https://leafletjs.com) (bundled in `vendor/leaflet`) with
