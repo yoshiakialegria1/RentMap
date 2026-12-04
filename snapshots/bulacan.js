@@ -1,11 +1,6 @@
-/*
- * Saved copy of the Bulacan hotel list from OpenStreetMap.
- *
- * The page shows this list straight away and then replaces it with a fresh
- * download. If the live download fails, this copy stays on screen, so there
- * are always hotels to see. Data (c) OpenStreetMap contributors, ODbL.
- */
-window.RENTMAP_SNAPSHOT = {
+/* Saved copy of the hotel list for this place, from OpenStreetMap.
+ * Shown until a live download answers. Data (c) OpenStreetMap contributors, ODbL. */
+(window.RENTMAP_SNAPSHOTS = window.RENTMAP_SNAPSHOTS || {})["bulacan"] = {
   at: "2026-12-04T09:11:30Z",
   elements: [
     {"type":"node","id":255061351,"lat":14.767564,"lon":120.942756,"tags":{"name":"Sir Liams","tourism":"hotel"}},

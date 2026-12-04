@@ -1,7 +1,7 @@
 {
-  "name": "RentMap Bulacan",
+  "name": "RentMap",
   "short_name": "RentMap",
-  "description": "Hotels, resorts and guest houses in Bulacan on a live map.",
+  "description": "Hotels, resorts and guest houses in Bulacan and other North Luzon cities on a live map.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

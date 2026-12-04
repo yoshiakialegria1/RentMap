@@ -6,14 +6,12 @@
  * map data: a hotel that is added, renamed or closed there changes here too.
  */
 window.RENTMAP = {
-  REGION: "Bulacan, Philippines",
-
-  // Where the map opens: [lat, lng], zoom
+  // Where the Bulacan map opens: [lat, lng], zoom
   HOME: { center: [14.88, 120.93], zoom: 11 },
 
-  // Area to download hotels for: [south, west, north, east]. The download
-  // covers this box; BOUNDARY (at the end of this file) then keeps only the
-  // hotels inside the province.
+  // Area to download Bulacan hotels for: [south, west, north, east]. The
+  // download covers this box; BOUNDARY (at the end of this file) then keeps
+  // only the hotels inside the province.
   BBOX: [14.66, 120.68, 15.27, 121.38],
 
   // Opening hours are read in this time zone.
@@ -27,7 +25,7 @@ window.RENTMAP = {
   // Leave empty to use the keyless embed. See the README for how to get one.
   GOOGLE_MAPS_API_KEY: "",
 
-  // Town and city centres. A hotel is listed under the nearest one unless its
+  // Bulacan town and city centres. A hotel is listed under the nearest one unless its
   // OpenStreetMap address names a town from this list.
   TOWNS: [
     ["Angat", 14.928, 121.029], ["Balagtas", 14.816, 120.908], ["Baliwag", 14.954, 120.900],
@@ -39,6 +37,27 @@ window.RENTMAP = {
     ["Plaridel", 14.887, 120.857], ["Pulilan", 14.902, 120.849], ["San Ildefonso", 15.079, 120.942],
     ["San Jose del Monte", 14.814, 121.045], ["San Miguel", 15.146, 120.978],
     ["San Rafael", 14.958, 120.963], ["Santa Maria", 14.818, 120.956]
+  ],
+
+  // Other North Luzon cities offered in the Place menu. Each is a box around
+  // the city: bbox is [south, west, north, east]. "towns" names the parts of
+  // the box; a hotel is listed under the nearest one.
+  CITIES: [
+    { "id": "baguio", "name": "Baguio", "center": [16.4023, 120.596], "bbox": [16.3423, 120.5335, 16.4623, 120.6585], "towns": [["Baguio", 16.4023, 120.596]] },
+    { "id": "angeles", "name": "Angeles and Clark", "center": [15.16, 120.57], "bbox": [15.08, 120.4871, 15.24, 120.6529], "towns": [["Angeles", 15.145, 120.588], ["Clark and Mabalacat", 15.195, 120.555]] },
+    { "id": "san-fernando-pampanga", "name": "San Fernando (Pampanga)", "center": [15.03, 120.69], "bbox": [14.98, 120.6382, 15.08, 120.7418], "towns": [["San Fernando", 15.03, 120.69]] },
+    { "id": "olongapo", "name": "Olongapo and Subic", "center": [14.83, 120.28], "bbox": [14.76, 120.2076, 14.9, 120.3524], "towns": [["Olongapo", 14.838, 120.284], ["Subic Bay Freeport", 14.795, 120.285], ["Subic town", 14.878, 120.235]] },
+    { "id": "tarlac", "name": "Tarlac City", "center": [15.48, 120.59], "bbox": [15.42, 120.5277, 15.54, 120.6523], "towns": [["Tarlac City", 15.48, 120.59]] },
+    { "id": "cabanatuan", "name": "Cabanatuan", "center": [15.487, 120.967], "bbox": [15.427, 120.9047, 15.547, 121.0293], "towns": [["Cabanatuan", 15.487, 120.967]] },
+    { "id": "dagupan", "name": "Dagupan", "center": [16.043, 120.334], "bbox": [15.993, 120.282, 16.093, 120.386], "towns": [["Dagupan", 16.043, 120.334]] },
+    { "id": "san-fernando-la-union", "name": "San Fernando and San Juan (La Union)", "center": [16.64, 120.32], "bbox": [16.56, 120.2365, 16.72, 120.4035], "towns": [["San Fernando", 16.616, 120.317], ["San Juan", 16.672, 120.337]] },
+    { "id": "vigan", "name": "Vigan", "center": [17.575, 120.387], "bbox": [17.525, 120.3346, 17.625, 120.4394], "towns": [["Vigan", 17.575, 120.387]] },
+    { "id": "laoag", "name": "Laoag", "center": [18.197, 120.593], "bbox": [18.137, 120.5298, 18.257, 120.6562], "towns": [["Laoag", 18.197, 120.593]] },
+    { "id": "tuguegarao", "name": "Tuguegarao", "center": [17.613, 121.727], "bbox": [17.553, 121.664, 17.673, 121.79], "towns": [["Tuguegarao", 17.613, 121.727]] },
+    { "id": "santiago", "name": "Santiago (Isabela)", "center": [16.688, 121.549], "bbox": [16.638, 121.4968, 16.738, 121.6012], "towns": [["Santiago", 16.688, 121.549]] },
+    { "id": "baler", "name": "Baler", "center": [15.759, 121.562], "bbox": [15.709, 121.51, 15.809, 121.614], "towns": [["Baler", 15.759, 121.562]] },
+    { "id": "balanga", "name": "Balanga", "center": [14.676, 120.536], "bbox": [14.626, 120.4843, 14.726, 120.5877], "towns": [["Balanga", 14.676, 120.536]] },
+    { "id": "alaminos", "name": "Alaminos (Hundred Islands)", "center": [16.155, 119.981], "bbox": [16.085, 119.9081, 16.225, 120.0539], "towns": [["Alaminos", 16.155, 119.981]] }
   ],
 
   // Outline of Bulacan province as [lat, lng] points, simplified from the
