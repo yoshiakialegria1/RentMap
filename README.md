@@ -1,14 +1,35 @@
 # RentMap
 
-Rental houses in Bulacan, Philippines, on a map, with rents in pesos (₱). Each house has its details (rent, bedrooms, bathrooms,
-size, availability, features) and a Google Street View picture, plus
-one-click directions in Google Maps. The interface is black and white.
+Hotels, resorts and guest houses in Bulacan, Philippines, on a black-and-white
+map. The hotel list is loaded live from OpenStreetMap each time the page is
+opened, so it follows the real map data instead of a fixed list.
+
+For each hotel the page shows its type, town, an open-now status, opening
+hours, phone, stars, rooms and features where the map data has them, a Google
+Street View picture of the street outside, and buttons for directions, Google
+Maps, calling, the hotel's website and checking rooms and prices.
 
 It is a static site: no build step, no server code, no API key.
 
+## What "live" means here
+
+- **Which hotels exist**: downloaded from OpenStreetMap (through the public
+  Overpass API) on each visit. A visitor's browser reuses the list for 30
+  minutes; the **Refresh** link downloads a new one.
+- **Open now**: worked out from the hotel's `opening_hours` in OpenStreetMap
+  and the current time in Manila. Many hotels have no hours recorded there;
+  those show "Hours not listed" and are never claimed to be open. The
+  **Open now** switch keeps only hotels whose hours say they are open.
+- **Room availability and prices**: not available from any free, keyless
+  source. **Check rooms and prices** opens Google's hotel search for that
+  hotel, which shows current availability.
+
+Missing or wrong details can be fixed at the source: each hotel page links to
+its OpenStreetMap entry, which anyone can edit.
+
 ## Run it
 
-Open `index.html` in a browser, or serve the folder:
+Serve the folder and open http://localhost:8000:
 
 ```bash
 python3 -m http.server 8000
@@ -16,41 +37,32 @@ python3 -m http.server 8000
 
 ## Put it online
 
-Any static host works. With GitHub Pages: repository **Settings → Pages →
-Deploy from a branch**, pick the branch and the `/ (root)` folder. The map is
-then public at the address GitHub shows there. Every house has its own link
-(`…/#house-id`) that can be shared.
+Any static host works (Vercel, GitHub Pages, Netlify): publish the repository
+root. Every hotel has its own shareable link (`…/#n123456`).
 
-## Edit the houses
+## Settings
 
-All listings live in `listings.js`; the fields are described at the top of
-that file. The entries that ship with the project are **samples** — replace
-them with real houses and set `SAMPLE_DATA: false` to hide the notice.
-
-- `area`: the town or city. The town buttons above the list are built from it.
-- `HOME`: where the map opens for "Show all of Bulacan".
-- `lat` / `lng`: in Google Maps, right-click the house and click the
-  coordinates to copy them.
-- `heading`: the direction the Street View camera faces (0 = north,
-  90 = east). Adjust it until the house is in frame.
-- `photo`: optional URL of your own picture, used instead of Street View.
+`config.js` holds the settings: the map's starting view, the province to load
+(`PROVINCE_ISO`, with `BBOX` as a fallback), the time zone, how long the list
+is reused, and the town centres. A hotel is listed under the town named in
+its OpenStreetMap address, or otherwise under the nearest town centre, so a
+hotel near a boundary can appear under the neighbouring town.
 
 ## Google Maps API key (optional)
 
-The map itself (Leaflet + OpenStreetMap) needs no key. The Street View
-pictures work without one too, but through an embed Google does not
-guarantee. For the official, supported pictures add a key:
+The Street View pictures work without a key, but through an embed Google does
+not guarantee. For the official, supported pictures add a key:
 
 1. In the [Google Cloud console](https://console.cloud.google.com/google/maps-apis)
    create a project and enable the **Maps Embed API** (it is free of charge).
 2. Create an API key under **Credentials**.
-3. Restrict the key: **Website restrictions** → your site address (for
-   example `https://YOUR-NAME.github.io/*`), and **API restrictions** →
-   Maps Embed API only. The key is visible to anyone who opens the site, so
-   these restrictions are what keep others from using it.
-4. Paste it into `GOOGLE_MAPS_API_KEY` in `listings.js`.
+3. Restrict the key: **Website restrictions** → your site address, and
+   **API restrictions** → Maps Embed API only. The key is visible to anyone
+   who opens the site, so these restrictions are what keep others from using it.
+4. Paste it into `GOOGLE_MAPS_API_KEY` in `config.js`.
 
 ## Credits
 
-Map by [Leaflet](https://leafletjs.com) (bundled in `vendor/leaflet`) with
-© OpenStreetMap contributors tiles. House pictures come from Google Street View.
+Map by [Leaflet](https://leafletjs.com) (bundled in `vendor/leaflet`). Map
+tiles and hotel data © OpenStreetMap contributors, available under the Open
+Database License. Pictures come from Google Street View.
