@@ -700,7 +700,20 @@ body.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
 .keyrow { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 13px; font-weight: 600; }
 .keyrow span { display: inline-flex; align-items: center; gap: 6px; }
 
-.regions { margin-top: 26px; display: grid; gap: 26px; }
+.regions { margin-top: 22px; display: grid; gap: 10px; }
+.folder { background: var(--white); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.folder[open] { border-color: var(--brand); box-shadow: var(--shadow); }
+.folder summary { display: flex; align-items: center; gap: 14px; padding: 14px 16px; cursor: pointer; list-style: none; }
+.folder summary::-webkit-details-marker { display: none; }
+.folder summary:hover { background: var(--tint); }
+.foldericon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #fff0e4; }
+.foldericon svg { width: 22px; height: 22px; fill: var(--accent); }
+.foldername { flex: 1; min-width: 0; }
+.foldername b { display: block; font-size: 16px; }
+.foldername small { font-size: 13px; color: var(--muted); }
+.chev svg { display: block; width: 20px; height: 20px; fill: none; stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.folder[open] .chev svg { transform: rotate(180deg); }
+.folder .places { margin: 0; padding: 4px 16px 16px; }
 .regions h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .places { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
 .placecard {
