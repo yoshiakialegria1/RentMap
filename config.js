@@ -64,26 +64,60 @@ window.RENTMAP = {
     ["San Rafael", 14.958, 120.963], ["Santa Maria", 14.818, 120.956]
   ],
 
-  // Other North Luzon cities offered in the Place menu. Each is a box around
+  // Other Luzon places offered in the Place menu. Each is a box around
   // the city: bbox is [south, west, north, east]. "towns" names the parts of
   // the box; a hotel is listed under the nearest one.
   CITIES: [
-    { "id": "baguio", "name": "Baguio", "center": [16.4023, 120.596], "bbox": [16.3423, 120.5335, 16.4623, 120.6585], "towns": [["Baguio", 16.4023, 120.596]] },
-    { "id": "angeles", "name": "Angeles and Clark", "center": [15.16, 120.57], "bbox": [15.08, 120.4871, 15.24, 120.6529], "towns": [["Angeles", 15.145, 120.588], ["Clark and Mabalacat", 15.195, 120.555]] },
-    { "id": "san-fernando-pampanga", "name": "San Fernando (Pampanga)", "center": [15.03, 120.69], "bbox": [14.98, 120.6382, 15.08, 120.7418], "towns": [["San Fernando", 15.03, 120.69]] },
-    { "id": "olongapo", "name": "Olongapo and Subic", "center": [14.83, 120.28], "bbox": [14.76, 120.2076, 14.9, 120.3524], "towns": [["Olongapo", 14.838, 120.284], ["Subic Bay Freeport", 14.795, 120.285], ["Subic town", 14.878, 120.235]] },
-    { "id": "tarlac", "name": "Tarlac City", "center": [15.48, 120.59], "bbox": [15.42, 120.5277, 15.54, 120.6523], "towns": [["Tarlac City", 15.48, 120.59]] },
-    { "id": "cabanatuan", "name": "Cabanatuan", "center": [15.487, 120.967], "bbox": [15.427, 120.9047, 15.547, 121.0293], "towns": [["Cabanatuan", 15.487, 120.967]] },
-    { "id": "dagupan", "name": "Dagupan", "center": [16.043, 120.334], "bbox": [15.993, 120.282, 16.093, 120.386], "towns": [["Dagupan", 16.043, 120.334]] },
-    { "id": "san-fernando-la-union", "name": "San Fernando and San Juan (La Union)", "center": [16.64, 120.32], "bbox": [16.56, 120.2365, 16.72, 120.4035], "towns": [["San Fernando", 16.616, 120.317], ["San Juan", 16.672, 120.337]] },
-    { "id": "vigan", "name": "Vigan", "center": [17.575, 120.387], "bbox": [17.525, 120.3346, 17.625, 120.4394], "towns": [["Vigan", 17.575, 120.387]] },
-    { "id": "laoag", "name": "Laoag", "center": [18.197, 120.593], "bbox": [18.137, 120.5298, 18.257, 120.6562], "towns": [["Laoag", 18.197, 120.593]] },
-    { "id": "tuguegarao", "name": "Tuguegarao", "center": [17.613, 121.727], "bbox": [17.553, 121.664, 17.673, 121.79], "towns": [["Tuguegarao", 17.613, 121.727]] },
-    { "id": "santiago", "name": "Santiago (Isabela)", "center": [16.688, 121.549], "bbox": [16.638, 121.4968, 16.738, 121.6012], "towns": [["Santiago", 16.688, 121.549]] },
-    { "id": "baler", "name": "Baler", "center": [15.759, 121.562], "bbox": [15.709, 121.51, 15.809, 121.614], "towns": [["Baler", 15.759, 121.562]] },
-    { "id": "balanga", "name": "Balanga", "center": [14.676, 120.536], "bbox": [14.626, 120.4843, 14.726, 120.5877], "towns": [["Balanga", 14.676, 120.536]] },
-    { "id": "alaminos", "name": "Alaminos (Hundred Islands)", "center": [16.155, 119.981], "bbox": [16.085, 119.9081, 16.225, 120.0539], "towns": [["Alaminos", 16.155, 119.981]] }
+    { "id": "alaminos", "name": "Alaminos (Hundred Islands)", "region": "Ilocos and Cordillera", "center": [16.155, 119.981], "bbox": [16.085, 119.9081, 16.225, 120.0539], "towns": [["Alaminos", 16.155, 119.981]] },
+    { "id": "angeles", "name": "Angeles and Clark", "region": "Central Luzon", "center": [15.16, 120.57], "bbox": [15.08, 120.4871, 15.24, 120.6529], "towns": [["Angeles", 15.145, 120.588], ["Clark and Mabalacat", 15.195, 120.555]] },
+    { "id": "antipolo", "name": "Antipolo", "region": "Southern Luzon", "center": [14.586, 121.176], "bbox": [14.536, 121.1243, 14.636, 121.2277], "towns": [["Antipolo", 14.586, 121.176]] },
+    { "id": "baguio", "name": "Baguio", "region": "Ilocos and Cordillera", "center": [16.4023, 120.596], "bbox": [16.3423, 120.5335, 16.4623, 120.6585], "towns": [["Baguio", 16.4023, 120.596]] },
+    { "id": "balanga", "name": "Balanga", "region": "Central Luzon", "center": [14.676, 120.536], "bbox": [14.626, 120.4843, 14.726, 120.5877], "towns": [["Balanga", 14.676, 120.536]] },
+    { "id": "baler", "name": "Baler", "region": "Central Luzon", "center": [15.759, 121.562], "bbox": [15.709, 121.51, 15.809, 121.614], "towns": [["Baler", 15.759, 121.562]] },
+    { "id": "banaue", "name": "Banaue", "region": "Ilocos and Cordillera", "center": [16.913, 121.058], "bbox": [16.863, 121.0057, 16.963, 121.1103], "towns": [["Banaue", 16.913, 121.058]] },
+    { "id": "basco", "name": "Basco (Batanes)", "region": "Cagayan Valley and Batanes", "center": [20.449, 121.97], "bbox": [20.399, 121.9166, 20.499, 122.0234], "towns": [["Basco", 20.449, 121.97]] },
+    { "id": "batangas-city", "name": "Batangas City", "region": "Southern Luzon", "center": [13.757, 121.058], "bbox": [13.697, 120.9962, 13.817, 121.1198], "towns": [["Batangas City", 13.757, 121.058]] },
+    { "id": "bolinao", "name": "Bolinao", "region": "Ilocos and Cordillera", "center": [16.389, 119.894], "bbox": [16.329, 119.8315, 16.449, 119.9565], "towns": [["Bolinao", 16.389, 119.894]] },
+    { "id": "cabanatuan", "name": "Cabanatuan", "region": "Central Luzon", "center": [15.487, 120.967], "bbox": [15.427, 120.9047, 15.547, 121.0293], "towns": [["Cabanatuan", 15.487, 120.967]] },
+    { "id": "calamba", "name": "Calamba and Los Baños", "region": "Southern Luzon", "center": [14.19, 121.19], "bbox": [14.12, 121.1178, 14.26, 121.2622], "towns": [["Calamba", 14.211, 121.165], ["Los Baños", 14.17, 121.243]] },
+    { "id": "cauayan", "name": "Cauayan (Isabela)", "region": "Cagayan Valley and Batanes", "center": [16.93, 121.77], "bbox": [16.88, 121.7177, 16.98, 121.8223], "towns": [["Cauayan", 16.93, 121.77]] },
+    { "id": "daet", "name": "Daet", "region": "Bicol", "center": [14.112, 122.955], "bbox": [14.062, 122.9034, 14.162, 123.0066], "towns": [["Daet", 14.112, 122.955]] },
+    { "id": "dagupan", "name": "Dagupan", "region": "Ilocos and Cordillera", "center": [16.043, 120.334], "bbox": [15.993, 120.282, 16.093, 120.386], "towns": [["Dagupan", 16.043, 120.334]] },
+    { "id": "donsol", "name": "Donsol", "region": "Bicol", "center": [12.908, 123.598], "bbox": [12.868, 123.557, 12.948, 123.639], "towns": [["Donsol", 12.908, 123.598]] },
+    { "id": "laoag", "name": "Laoag", "region": "Ilocos and Cordillera", "center": [18.197, 120.593], "bbox": [18.137, 120.5298, 18.257, 120.6562], "towns": [["Laoag", 18.197, 120.593]] },
+    { "id": "legazpi", "name": "Legazpi and Daraga", "region": "Bicol", "center": [13.139, 123.735], "bbox": [13.079, 123.6734, 13.199, 123.7966], "towns": [["Legazpi", 13.139, 123.744], ["Daraga", 13.148, 123.713]] },
+    { "id": "lipa", "name": "Lipa", "region": "Southern Luzon", "center": [13.941, 121.163], "bbox": [13.891, 121.1115, 13.991, 121.2145], "towns": [["Lipa", 13.941, 121.163]] },
+    { "id": "lucena", "name": "Lucena", "region": "Southern Luzon", "center": [13.938, 121.617], "bbox": [13.888, 121.5655, 13.988, 121.6685], "towns": [["Lucena", 13.938, 121.617]] },
+    { "id": "makati", "name": "Makati", "region": "Metro Manila", "center": [14.5547, 121.0244], "bbox": [14.5247, 120.9934, 14.5847, 121.0554], "towns": [["Makati", 14.5547, 121.0244]] },
+    { "id": "manila", "name": "Manila", "region": "Metro Manila", "center": [14.5906, 120.981], "bbox": [14.5456, 120.9345, 14.6356, 121.0275], "towns": [["Manila", 14.5906, 120.981]] },
+    { "id": "naga", "name": "Naga (Camarines Sur)", "region": "Bicol", "center": [13.621, 123.195], "bbox": [13.571, 123.1436, 13.671, 123.2464], "towns": [["Naga", 13.621, 123.195]] },
+    { "id": "nasugbu", "name": "Nasugbu", "region": "Southern Luzon", "center": [14.07, 120.632], "bbox": [14.0, 120.5598, 14.14, 120.7042], "towns": [["Nasugbu", 14.07, 120.632]] },
+    { "id": "olongapo", "name": "Olongapo and Subic", "region": "Central Luzon", "center": [14.83, 120.28], "bbox": [14.76, 120.2076, 14.9, 120.3524], "towns": [["Olongapo", 14.838, 120.284], ["Subic Bay Freeport", 14.795, 120.285], ["Subic town", 14.878, 120.235]] },
+    { "id": "pagudpud", "name": "Pagudpud", "region": "Ilocos and Cordillera", "center": [18.561, 120.787], "bbox": [18.501, 120.7237, 18.621, 120.8503], "towns": [["Pagudpud", 18.561, 120.787]] },
+    { "id": "pasay", "name": "Pasay and Parañaque", "region": "Metro Manila", "center": [14.515, 121.0], "bbox": [14.47, 120.9535, 14.56, 121.0465], "towns": [["Pasay", 14.5378, 121.0014], ["Parañaque", 14.493, 121.01]] },
+    { "id": "ortigas", "name": "Pasig and Mandaluyong (Ortigas)", "region": "Metro Manila", "center": [14.584, 121.06], "bbox": [14.554, 121.029, 14.614, 121.091], "towns": [["Pasig", 14.587, 121.064], ["Mandaluyong", 14.58, 121.036]] },
+    { "id": "puerto-galera", "name": "Puerto Galera", "region": "Southern Luzon", "center": [13.502, 120.954], "bbox": [13.442, 120.8923, 13.562, 121.0157], "towns": [["Puerto Galera", 13.502, 120.954]] },
+    { "id": "quezon-city", "name": "Quezon City", "region": "Metro Manila", "center": [14.651, 121.049], "bbox": [14.591, 120.987, 14.711, 121.111], "towns": [["Quezon City", 14.651, 121.049]] },
+    { "id": "sagada", "name": "Sagada", "region": "Ilocos and Cordillera", "center": [17.084, 120.9], "bbox": [17.044, 120.8582, 17.124, 120.9418], "towns": [["Sagada", 17.084, 120.9]] },
+    { "id": "san-fernando-pampanga", "name": "San Fernando (Pampanga)", "region": "Central Luzon", "center": [15.03, 120.69], "bbox": [14.98, 120.6382, 15.08, 120.7418], "towns": [["San Fernando", 15.03, 120.69]] },
+    { "id": "san-fernando-la-union", "name": "San Fernando and San Juan (La Union)", "region": "Ilocos and Cordillera", "center": [16.64, 120.32], "bbox": [16.56, 120.2365, 16.72, 120.4035], "towns": [["San Fernando", 16.616, 120.317], ["San Juan", 16.672, 120.337]] },
+    { "id": "laiya", "name": "San Juan (Laiya)", "region": "Southern Luzon", "center": [13.68, 121.4], "bbox": [13.61, 121.328, 13.75, 121.472], "towns": [["San Juan", 13.68, 121.4]] },
+    { "id": "san-pablo", "name": "San Pablo (Laguna)", "region": "Southern Luzon", "center": [14.068, 121.325], "bbox": [14.018, 121.2735, 14.118, 121.3765], "towns": [["San Pablo", 14.068, 121.325]] },
+    { "id": "santa-rosa", "name": "Santa Rosa (Laguna)", "region": "Southern Luzon", "center": [14.3, 121.1], "bbox": [14.25, 121.0484, 14.35, 121.1516], "towns": [["Santa Rosa", 14.3, 121.1]] },
+    { "id": "santiago", "name": "Santiago (Isabela)", "region": "Cagayan Valley and Batanes", "center": [16.688, 121.549], "bbox": [16.638, 121.4968, 16.738, 121.6012], "towns": [["Santiago", 16.688, 121.549]] },
+    { "id": "sorsogon", "name": "Sorsogon City", "region": "Bicol", "center": [12.974, 124.005], "bbox": [12.924, 123.9537, 13.024, 124.0563], "towns": [["Sorsogon", 12.974, 124.005]] },
+    { "id": "tagaytay", "name": "Tagaytay", "region": "Southern Luzon", "center": [14.11, 120.96], "bbox": [14.05, 120.8981, 14.17, 121.0219], "towns": [["Tagaytay", 14.11, 120.96]] },
+    { "id": "taguig", "name": "Taguig (BGC)", "region": "Metro Manila", "center": [14.535, 121.055], "bbox": [14.505, 121.024, 14.565, 121.086], "towns": [["Taguig", 14.535, 121.055]] },
+    { "id": "tarlac", "name": "Tarlac City", "region": "Central Luzon", "center": [15.48, 120.59], "bbox": [15.42, 120.5277, 15.54, 120.6523], "towns": [["Tarlac City", 15.48, 120.59]] },
+    { "id": "tuguegarao", "name": "Tuguegarao", "region": "Cagayan Valley and Batanes", "center": [17.613, 121.727], "bbox": [17.553, 121.664, 17.673, 121.79], "towns": [["Tuguegarao", 17.613, 121.727]] },
+    { "id": "vigan", "name": "Vigan", "region": "Ilocos and Cordillera", "center": [17.575, 120.387], "bbox": [17.525, 120.3346, 17.625, 120.4394], "towns": [["Vigan", 17.575, 120.387]] }
   ],
+
+  // Order of the regions in the Place menu and on the landing page.
+  REGIONS: ["Central Luzon", "Metro Manila", "Ilocos and Cordillera", "Cagayan Valley and Batanes", "Southern Luzon", "Bicol"],
+
+  // How many places each saved list holds, shown on the landing page.
+  HOTEL_COUNTS: {"bulacan": 206, "baguio": 313, "angeles": 219, "san-fernando-pampanga": 45, "olongapo": 121, "tarlac": 22, "cabanatuan": 53, "dagupan": 37, "san-fernando-la-union": 116, "vigan": 70, "laoag": 49, "tuguegarao": 45, "santiago": 16, "baler": 79, "balanga": 24, "alaminos": 69, "manila": 348, "makati": 259, "quezon-city": 221, "pasay": 204, "taguig": 83, "ortigas": 126, "pagudpud": 42, "sagada": 87, "banaue": 36, "bolinao": 15, "cauayan": 21, "basco": 24, "tagaytay": 171, "batangas-city": 58, "lipa": 32, "nasugbu": 19, "calamba": 132, "santa-rosa": 36, "antipolo": 76, "lucena": 36, "san-pablo": 27, "puerto-galera": 82, "laiya": 19, "naga": 63, "legazpi": 91, "sorsogon": 14, "daet": 31, "donsol": 16},
 
   // Outline of Bulacan province as [lat, lng] points, simplified from the
   // OpenStreetMap boundary. Hotels outside it are left out.

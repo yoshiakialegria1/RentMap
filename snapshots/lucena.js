@@ -1,0 +1,43 @@
+/* Saved copy of the hotel list for this place, from OpenStreetMap.
+ * Shown until a live download answers. Data (c) OpenStreetMap contributors, ODbL. */
+(window.RENTMAP_SNAPSHOTS = window.RENTMAP_SNAPSHOTS || {})["lucena"] = {
+  at: "2026-12-04T15:54:51Z",
+  elements: [
+    {"type":"node","id":446061045,"lat":13.937739,"lon":121.613289,"tags":{"name":"Star Garden Tower Hotel","stars":"4","tourism":"hotel"}},
+    {"type":"node","id":1250739773,"lat":13.940709,"lon":121.600032,"tags":{"addr:city":"Lucena","addr:street":"Humility Street","leisure":"resort","name":"Le Gran Resort"}},
+    {"type":"node","id":1252068767,"lat":13.961524,"lon":121.59141,"tags":{"internet_access":"yes","name":"King Alexander Hotel","stars":"1","tourism":"motel"}},
+    {"type":"node","id":1255247149,"lat":13.940028,"lon":121.624317,"tags":{"name":"Castle Bernardina","stars":"1","tourism":"hotel"}},
+    {"type":"node","id":1257724232,"lat":13.953798,"lon":121.587019,"tags":{"name":"Drews Hotel","stars":"3","tourism":"motel"}},
+    {"type":"node","id":1257724395,"lat":13.934052,"lon":121.611887,"tags":{"addr:street":"A. Bonifacio Street","name":"Sir Josh","stars":"1","tourism":"hotel"}},
+    {"type":"node","id":1268347664,"lat":13.93672,"lon":121.610299,"tags":{"addr:street":"M. L. Tagarao Street","name":"Lady Luck Hotel","tourism":"hotel"}},
+    {"type":"node","id":1692622791,"lat":13.960961,"lon":121.591298,"tags":{"name":"Queen Margarette","stars":"4","tourism":"hotel"}},
+    {"type":"node","id":2104118153,"lat":13.904796,"lon":121.60362,"tags":{"name":"South Waters Marina Country Club and Farm Inc","tourism":"hotel"}},
+    {"type":"node","id":4308250990,"lat":13.954269,"lon":121.620774,"tags":{"name":"Pink Mansion","tourism":"hostel"}},
+    {"type":"node","id":4308262190,"lat":13.940618,"lon":121.622208,"tags":{"name":"Diamond Resort and Hotel","tourism":"hotel"}},
+    {"type":"node","id":4333420089,"lat":13.937463,"lon":121.616406,"tags":{"name":"Halina hotel inn","tourism":"hotel"}},
+    {"type":"node","id":4353276590,"lat":13.961548,"lon":121.600606,"tags":{"addr:city":"Lucena","addr:street":"Lucena Diversion Road","name":"Quezon Premier Hotel","tourism":"hotel"}},
+    {"type":"node","id":4802070124,"lat":13.952896,"lon":121.587116,"tags":{"name":"Hotel 101","name:en":"Hotel 101","tourism":"hotel"}},
+    {"type":"node","id":4806669022,"lat":13.940513,"lon":121.606512,"tags":{"name":"Dwelling Bliss Bed & Breakfast","name:en":"Dwelling Bliss Bed & Breakfast","tourism":"guest_house"}},
+    {"type":"node","id":5424400024,"lat":13.932809,"lon":121.614121,"tags":{"name":"Mercado's Lodge","tourism":"guest_house"}},
+    {"type":"node","id":5426027325,"lat":13.92734,"lon":121.593735,"tags":{"leisure":"resort","name":"Lacerna's Farm & Resort"}},
+    {"type":"node","id":5629971023,"lat":13.960511,"lon":121.640429,"tags":{"addr:street":"Lucena Diversion Road","email":"ouansthefarmresort@gmail.com","leisure":"resort","name":"Ouan's The Farm Resort","opening_hours":"24/7","website":"http://www.ouansthefarmresort.com.ph"}},
+    {"type":"node","id":8298935518,"lat":13.93599,"lon":121.608983,"tags":{"addr:street":"M. L. Tagarao Street","name":"QPTSA Dormitel","tourism":"hostel"}},
+    {"type":"node","id":8301544235,"lat":13.961897,"lon":121.600443,"tags":{"addr:city":"Lucena","addr:street":"Lucena Diversion Road","name":"Quezon Adventure Hotel & Restaurant","tourism":"hotel"}},
+    {"type":"node","id":11591749869,"lat":13.932399,"lon":121.612297,"tags":{"name":"Meaco Hotel Lucena","tourism":"hotel"}},
+    {"type":"node","id":12756406762,"lat":13.943767,"lon":121.595697,"tags":{"addr:city":"Lucena","addr:housenumber":"8","addr:street":"Tandang Sora Street","email":"dannhilario@gmail.com","internet_access":"yes","name":"Maharlika Rose","rooms":"3","tourism":"guest_house"}},
+    {"type":"node","id":12800583923,"lat":13.930409,"lon":121.609032,"tags":{"leisure":"resort","name":"Baba Balooz"}},
+    {"type":"node","id":14449751901,"lat":13.937362,"lon":121.604882,"tags":{"name":"HK Hotel Kbartolo","tourism":"guest_house"}},
+    {"type":"way","id":109223335,"lat":13.930186,"lon":121.608991,"tags":{"leisure":"resort","name":"Puerto Veranda Pools and Reception"}},
+    {"type":"way","id":290387027,"lat":13.958753,"lon":121.615535,"tags":{"addr:city":"Lucena","addr:street":"Lucena Diversion Road","name":"The Sulô Riviera","tourism":"hotel","website":"http://lucena.sulorivierahotel.com/"}},
+    {"type":"way","id":293682516,"lat":13.961059,"lon":121.583875,"tags":{"addr:city":"Lucena","addr:street":"Lucena Diversion Road","name":"Loxley Hotel","tourism":"motel"}},
+    {"type":"way","id":303943304,"lat":13.936145,"lon":121.598675,"tags":{"addr:city":"Lucena","name":"Tourist Hotel and Restaurant","smoking":"outside","tourism":"hotel"}},
+    {"type":"way","id":305233180,"lat":13.933339,"lon":121.61269,"tags":{"addr:street":"Quezon Avenue","name":"Hacienda Inn","tourism":"guest_house"}},
+    {"type":"way","id":306228298,"lat":13.94696,"lon":121.614548,"tags":{"addr:city":"Lucena","name":"Hillside Hotel","tourism":"motel"}},
+    {"type":"way","id":328897980,"lat":13.94403,"lon":121.59397,"tags":{"addr:city":"Lucena","addr:street":"Old Manila South Road","name":"Lucena Fresh Air Hotel and Resort","tourism":"hotel"}},
+    {"type":"way","id":603780610,"lat":13.914943,"lon":121.617656,"tags":{"addr:city":"Lucena","addr:street":"Dalahican Road","name":"Roadside Hotel","tourism":"motel"}},
+    {"type":"way","id":626220214,"lat":13.949318,"lon":121.58538,"tags":{"addr:city":"Lucena","addr:street":"Dumoit Road","internet_access":"yes","name":"Roadside Inn","stars":"1","tourism":"motel"}},
+    {"type":"way","id":790623512,"lat":13.980515,"lon":121.61086,"tags":{"addr:city":"Lucena","addr:street":"Lucena-Tayabas-Mauban Port Road","leisure":"resort","name":"Cerca del Rio"}},
+    {"type":"way","id":865288627,"lat":13.961807,"lon":121.567257,"tags":{"name":"St. Jude Cooperative Hotel and Event Center","tourism":"hotel"}},
+    {"type":"way","id":893194303,"lat":13.961688,"lon":121.599838,"tags":{"addr:city":"Lucena","addr:street":"Lucena Diversion Road","name":"Hotel Rosita","tourism":"hotel"}}
+  ]
+};

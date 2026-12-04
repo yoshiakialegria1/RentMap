@@ -3,102 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RentMap — hotels in North Luzon on a map</title>
-<meta name="description" content="Hotels, resorts and guest houses in Bulacan and other North Luzon cities on a live map, with open-now status, details and a Google Street View picture.">
-<meta name="theme-color" content="#0a0a0a">
+<title>RentMap — find a place to stay anywhere in Luzon</title>
+<meta name="description" content="Browse hotels, resorts and guest houses across Luzon on a live map: open-now colours, nightly price estimates, Street View and 3D buildings.">
+<meta name="theme-color" content="#0a4f55">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="RentMap">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Links shared before the landing page existed pointed here with a place or
+  // hotel after the "#". Send those straight to the map.
+  if (location.hash.length > 1) location.replace("map.html" + location.hash);
+</script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="./" aria-label="RentMap home">
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html" aria-label="RentMap home">
     <svg class="mark" viewBox="90 50 332 436" aria-hidden="true"><path fill-rule="evenodd" d="M256 470C256 470 106 330 106 216a150 150 0 1 1 300 0C406 330 256 470 256 470ZM256 112 352 196H326V300H186V196H160ZM234 236H278V300H234Z"/></svg>
     <span>RentMap</span>
   </a>
-  <p class="region" id="region"></p>
-  <p class="count" id="count" aria-live="polite"></p>
-</header>
+  <a class="btn accent" href="map.html">Open the map</a>
+</nav>
 
-<p class="note">
-  <span id="updated">Loading live hotel data…</span>
-  <button type="button" class="linkbtn" id="refresh" hidden>Refresh</button>
-</p>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="eyebrow">Hotels · Resorts · Guest houses</span>
+      <h1>Find a place to stay <em>anywhere in Luzon</em></h1>
+      <p class="lead">See every hotel on one live map. Check what is open right now, compare nightly prices, look at the street outside and explore the neighbourhood in 3D.</p>
 
-<main class="layout">
-  <aside class="side" id="side">
-    <form class="filters" id="filters" onsubmit="return false">
-      <label class="place">
-        <span>Place</span>
-        <select id="area"></select>
-      </label>
-
-      <label class="search">
-        <span class="sr">Search hotels</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg>
-        <input type="search" id="q" placeholder="Search hotel, town, feature…" autocomplete="off">
-      </label>
-
-      <div class="townrow">
-        <button type="button" class="arrow" id="towns-prev" aria-label="Show earlier towns" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
-        </button>
-        <div class="chips" id="towns" role="group" aria-label="Town"></div>
-        <button type="button" class="arrow" id="towns-next" aria-label="Show more towns" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
-        </button>
-      </div>
-
-      <div class="selects">
-        <label class="field">
-          <span>Type</span>
-          <select id="type"><option value="">Any</option></select>
-        </label>
-        <label class="field">
-          <span>Sort by</span>
-          <select id="sort">
-            <option value="open">Open first</option>
-            <option value="name">Name A–Z</option>
-            <option value="price">Lowest price</option>
-            <option value="stars">Most stars</option>
-          </select>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="open-only">
-          <span>Open now</span>
-        </label>
-      </div>
-    </form>
-
-    <ul class="list" id="list"></ul>
-    <div class="empty" id="empty" hidden>
-      <p id="empty-text"></p>
-      <button type="button" class="btn ghost" id="empty-action"></button>
+      <form class="finder" id="finder">
+        <label class="sr" for="finder-place">Where are you going?</label>
+        <select id="finder-place"></select>
+        <button class="btn accent" type="submit">Find hotels</button>
+      </form>
+      <p class="herolinks">Not sure yet? <a href="map.html">Start with Bulacan</a> or pick a place below.</p>
     </div>
 
-    <section class="detail" id="detail" hidden aria-live="polite"></section>
-  </aside>
-
-  <div class="mapwrap">
-    <div class="map" id="map" role="application" aria-label="Map of hotels"></div>
-    <ul class="legend" aria-label="Map colours">
-      <li><i class="dot open"></i>Open</li>
-      <li><i class="dot closed"></i>Closed</li>
-      <li><i class="dot booked"></i>Fully booked</li>
-      <li><i class="dot unknown"></i>Hours not listed</li>
-    </ul>
-    <button type="button" class="mapbtn" id="home">Show all of Bulacan</button>
+    <!-- decorative map illustration -->
+    <svg class="art" viewBox="0 0 440 400" aria-hidden="true">
+      <rect x="10" y="10" width="420" height="380" rx="28" fill="#eaf5f3"/>
+      <path d="M10 250c60-30 110 10 170-10s90-70 150-60 70 40 100 30v152a28 28 0 0 1-28 28H38a28 28 0 0 1-28-28Z" fill="#bfe3ee"/>
+      <path d="M60 10c10 60 60 80 50 140s-50 70-40 120" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+      <path d="M10 120c80 10 150-20 230 10s120 10 190-20" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+      <path d="M250 10c-10 50 30 90 20 150s-40 60-30 100" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+      <rect x="130" y="40" width="70" height="50" rx="8" fill="#cfe9c9"/>
+      <rect x="300" y="50" width="90" height="46" rx="8" fill="#cfe9c9"/>
+      <g fill="#d9dfe3"><rect x="140" y="150" width="34" height="34" rx="5"/><rect x="182" y="158" width="26" height="26" rx="5"/><rect x="296" y="140" width="40" height="30" rx="5"/><rect x="344" y="146" width="30" height="40" rx="5"/></g>
+      <g stroke="#fff" stroke-width="4">
+        <circle cx="120" cy="96" r="13" fill="#12a150"/><circle cx="226" cy="74" r="13" fill="#8a98a0"/>
+        <circle cx="332" cy="118" r="13" fill="#e02d2d"/><circle cx="96" cy="212" r="13" fill="#f5c400"/>
+        <circle cx="372" cy="214" r="13" fill="#12a150"/><circle cx="170" cy="250" r="13" fill="#8a98a0"/>
+      </g>
+      <g transform="translate(196 118) scale(.26)"><path fill="#ff8a3d" stroke="#fff" stroke-width="14" d="M256 470C256 470 106 330 106 216a150 150 0 1 1 300 0C406 330 256 470 256 470Z"/><path fill="#fff" d="M256 122 342 196H318V292H194V196H170ZM238 236H274V292H238Z" fill-rule="evenodd"/></g>
+      <g transform="translate(246 268)"><rect width="164" height="92" rx="14" fill="#fff"/><rect x="14" y="14" width="56" height="12" rx="6" fill="#e2f3f2"/><circle cx="142" cy="20" r="6" fill="#12a150"/><rect x="14" y="36" width="110" height="12" rx="6" fill="#13242c"/><rect x="14" y="56" width="70" height="9" rx="4.500" fill="#c9d4d8"/><rect x="14" y="72" width="86" height="9" rx="4.500" fill="#ffb37f"/></g>
+    </svg>
   </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="RentMap in numbers">
+    <div class="stat"><b id="stat-places">—</b><span>places across Luzon</span></div>
+    <div class="stat"><b id="stat-hotels">—</b><span>hotels, resorts and guest houses</span></div>
+    <div class="stat"><b>Live</b><span>list refreshed from OpenStreetMap</span></div>
+  </section>
+
+  <section class="section">
+    <h2>Everything you need to choose where to stay</h2>
+    <p class="sub">No account, no app store, no ads. Open the map and start looking.</p>
+    <div class="features">
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500L9 4Zm0 0v13.500m6-11v13.500"/></svg></div>
+        <h3>One map for all of Luzon</h3>
+        <p>From Batanes to Sorsogon. Pick a place and every hotel there appears as a pin, with a list beside it.</p>
+      </article>
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Open or closed at a glance</h3>
+        <p>Pins change colour with the hotel's hours and the time in Manila.</p>
+        <p class="keyrow"><span><i class="dot open"></i>Open</span><span><i class="dot closed"></i>Closed</span><span><i class="dot booked"></i>Fully booked</span></p>
+      </article>
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 4h7a4 4 0 0 1 0 8H7m0-8v16m-3-12h14m-14 4h14"/></svg></div>
+        <h3>Price for your stay</h3>
+        <p>See a nightly price or a clearly marked estimate, set the number of nights and get the total.</p>
+      </article>
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l5-3v14m0-9 9-4v13M8 12v.01M8 15.500v.01M14 12v.01M14 15.500v.01"/></svg></div>
+        <h3>3D buildings</h3>
+        <p>Switch the map to 3D to tilt the view and see the buildings around a hotel before you go.</p>
+      </article>
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.500" r="3.500"/><path d="M8 6l1.500-2h5L16 6"/></svg></div>
+        <h3>Street View and directions</h3>
+        <p>Look at the street outside each hotel, then get directions, call, or open its website in one tap.</p>
+      </article>
+      <article class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg></div>
+        <h3>Install it on your phone</h3>
+        <p>Add RentMap to your home screen from the browser menu. It opens full screen and still works offline.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="places">
+    <h2>Choose a place</h2>
+    <p class="sub">Each place opens on the map with its hotels loaded.</p>
+    <div class="regions" id="regions"></div>
+  </section>
+
+  <section class="section">
+    <div class="cta">
+      <div>
+        <h2>Ready to look around?</h2>
+        <p>Open the map, choose a place, and tap any pin to see the hotel's details, price and the street outside.</p>
+      </div>
+      <a class="btn accent big" href="map.html">Open the map</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Map and hotel data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. 3D map by <a href="https://openfreemap.org">OpenFreeMap</a>. Street View by Google. Prices marked “estimate” are typical ranges, not a hotel's own rate.</p>
+  </footer>
 </main>
 
-<script src="vendor/leaflet/leaflet.js"></script>
 <script src="config.js"></script>
-<script src="snapshots/bulacan.js"></script>
-<script src="hours.js"></script>
-<script src="app.js"></script>
+<script src="landing.js"></script>
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });

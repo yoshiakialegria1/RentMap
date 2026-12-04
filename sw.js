@@ -7,10 +7,12 @@
  * copy is used when the network is unavailable. Map tiles, hotel data and
  * Google content are left to the browser.
  */
-var CACHE = "rentmap-shell-v3";
+var CACHE = "rentmap-shell-v4";
 var SHELL = [
   "./",
   "index.html",
+  "map.html",
+  "landing.js",
   "style.css",
   "app.js",
   "hours.js",
@@ -46,7 +48,7 @@ self.addEventListener("fetch", function (event) {
       return res;
     }).catch(function () {
       return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-        return hit || (req.mode === "navigate" ? caches.match("index.html") : Response.error());
+        return hit || (req.mode === "navigate" ? caches.match("map.html") : Response.error());
       });
     })
   );

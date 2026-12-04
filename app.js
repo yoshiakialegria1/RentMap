@@ -9,13 +9,14 @@
   var AREAS = [{
     id: "bulacan",
     name: "Bulacan",
+    region: "Central Luzon",
     bbox: cfg.BBOX || [14.66, 120.68, 15.27, 121.38],
     home: cfg.HOME || { center: [14.88, 120.93], zoom: 11 },
     boundary: cfg.BOUNDARY || [],
     towns: cfg.TOWNS || []
   }].concat((cfg.CITIES || []).map(function (c) {
     return {
-      id: c.id, name: c.name, bbox: c.bbox,
+      id: c.id, name: c.name, region: c.region || "Luzon", bbox: c.bbox,
       home: { center: c.center, zoom: c.zoom || 13 },
       boundary: [],
       towns: c.towns || [[c.name, c.center[0], c.center[1]]]
@@ -370,7 +371,8 @@
     setHash(hotelId);
     buildTownChips();
     countEl.textContent = "";
-    map.setView(home.center, home.zoom, { animate: false });
+    if (is3d && gl) gl.jumpTo({ center: [home.center[1], home.center[0]], zoom: home.zoom - 1 });
+    else map.setView(home.center, home.zoom, { animate: false });
     load(false);
   }
 
@@ -410,7 +412,12 @@
 
   /* ---------- map ---------- */
 
-  var map = L.map("map", { zoomControl: false }).setView(home.center, home.zoom);
+  // The map cannot be dragged or zoomed out beyond Luzon: [south, west], [north, east].
+  var LUZON = [[11.8, 118.8], [21.3, 125.2]];
+
+  var map = L.map("map", {
+    zoomControl: false, minZoom: 6, maxBounds: LUZON, maxBoundsViscosity: 1
+  }).setView(home.center, home.zoom);
   L.control.zoom({ position: "bottomright" }).addTo(map);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -446,13 +453,166 @@
     });
     pendingMove = fn;
   }
-  function goHome() { move(function () { map.setView(home.center, home.zoom); }); }
+  // View changes go to whichever map is on screen. The 3D map's zoom runs one
+  // level behind Leaflet's for the same scale.
+  function goHome() {
+    if (is3d) { if (gl) gl.flyTo({ center: [home.center[1], home.center[0]], zoom: home.zoom - 1 }); return; }
+    move(function () { map.setView(home.center, home.zoom); });
+  }
   function fit(items) {
     if (!items.length) { goHome(); return; }
-    move(function () {
-      map.fitBounds(L.latLngBounds(items.map(function (h) { return [h.lat, h.lng]; })), {
-        padding: [40, 40], maxZoom: 15
+    var box = L.latLngBounds(items.map(function (h) { return [h.lat, h.lng]; }));
+    if (is3d) {
+      if (gl) gl.fitBounds([[box.getWest(), box.getSouth()], [box.getEast(), box.getNorth()]], { padding: 60, maxZoom: 14 });
+      return;
+    }
+    move(function () { map.fitBounds(box, { padding: [40, 40], maxZoom: 15 }); });
+  }
+  function goTo(h) {
+    if (is3d) {
+      if (gl) gl.flyTo({ center: [h.lng, h.lat], zoom: Math.max(gl.getZoom(), 16.5), pitch: 60 });
+      return;
+    }
+    move(function () { map.setView([h.lat, h.lng], Math.max(map.getZoom(), 16)); });
+  }
+
+  /* ---------- 3D buildings map ----------
+     A second map (MapLibre + OpenFreeMap vector tiles) that is only downloaded
+     when the visitor switches to it. It shows the same hotels as coloured
+     circles over extruded buildings. */
+
+  var gl = null, glReady = false, is3d = false, glTip = null;
+  var shownItems = [];   // what the list currently shows, for the 3D map
+  var COLOURS = { open: "#12a150", closed: "#e02d2d", booked: "#f5c400" };
+
+  function hint(text) {
+    $("maphint").textContent = text || "";
+    $("maphint").hidden = !text;
+  }
+
+  function loadMapLibre() {
+    if (window.maplibregl) return Promise.resolve();
+    return new Promise(function (resolve, reject) {
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "vendor/maplibre/maplibre-gl.css";
+      document.head.appendChild(css);
+      var js = document.createElement("script");
+      js.src = "vendor/maplibre/maplibre-gl.js";
+      js.onload = resolve;
+      js.onerror = reject;
+      document.head.appendChild(js);
+    });
+  }
+
+  function sync3d() {
+    if (!glReady) return;
+    var list = shownItems.slice();
+    var active = activeId && byId(activeId);
+    if (active && list.indexOf(active) === -1) list.push(active);
+    gl.getSource("hotels").setData({
+      type: "FeatureCollection",
+      features: list.map(function (h) {
+        var st = status(h);
+        return {
+          type: "Feature",
+          geometry: { type: "Point", coordinates: [h.lng, h.lat] },
+          properties: { id: h.id, name: h.name, status: st, active: h.id === activeId, rank: h.id === activeId ? 2 : COLOURS[st] ? 1 : 0 }
+        };
+      })
+    });
+  }
+
+  function hint3d() {
+    if (is3d && gl) hint(gl.getZoom() < 14 ? "Zoom in to see the 3D buildings" : "");
+  }
+
+  function start3d() {
+    var c = map.getCenter();
+    gl = new maplibregl.Map({
+      container: "map3d",
+      style: cfg.STYLE_3D || "https://tiles.openfreemap.org/styles/liberty",
+      center: [c.lng, c.lat],
+      zoom: map.getZoom() - 1,
+      pitch: 60,
+      bearing: -15,
+      minZoom: 5,
+      maxPitch: 75,
+      maxBounds: [[LUZON[0][1], LUZON[0][0]], [LUZON[1][1], LUZON[1][0]]]
+    });
+    gl.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
+    gl.on("load", function () {
+      gl.addSource("hotels", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      gl.addLayer({
+        id: "hotels",
+        type: "circle",
+        source: "hotels",
+        layout: { "circle-sort-key": ["get", "rank"] },
+        paint: {
+          "circle-radius": ["case", ["get", "active"], 11, 7],
+          "circle-color": ["match", ["get", "status"], "open", COLOURS.open, "closed", COLOURS.closed, "booked", COLOURS.booked, "#8a98a0"],
+          "circle-stroke-width": ["case", ["get", "active"], 3, 2],
+          "circle-stroke-color": ["case", ["get", "active"], "#13242c", "#ffffff"]
+        }
       });
+      glReady = true;
+      sync3d();
+      var active = activeId && byId(activeId);
+      if (active) goTo(active);
+    });
+    gl.on("click", "hotels", function (e) { openDetail(e.features[0].properties.id); });
+    gl.on("mouseenter", "hotels", function (e) {
+      gl.getCanvas().style.cursor = "pointer";
+      if (glTip) glTip.remove();
+      glTip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12 })
+        .setLngLat(e.features[0].geometry.coordinates).setText(e.features[0].properties.name).addTo(gl);
+    });
+    gl.on("mouseleave", "hotels", function () {
+      gl.getCanvas().style.cursor = "";
+      if (glTip) { glTip.remove(); glTip = null; }
+    });
+    gl.on("zoom", hint3d);
+  }
+
+  function setView3d(on) {
+    if (on === is3d) return;
+    if (!on) {
+      is3d = false;
+      $("map3d").hidden = true;
+      $("map").hidden = false;
+      hint("");
+      map.invalidateSize();
+      if (gl) {
+        var c = gl.getCenter();
+        map.setView([c.lat, c.lng], Math.min(19, Math.round(gl.getZoom() + 1)), { animate: false });
+      }
+      $("view-2d").setAttribute("aria-pressed", "true");
+      $("view-3d").setAttribute("aria-pressed", "false");
+      return;
+    }
+    hint("Loading the 3D map…");
+    loadMapLibre().then(function () {
+      var c = map.getCenter(), z = map.getZoom() - 1;
+      is3d = true;
+      $("map").hidden = true;
+      $("map3d").hidden = false;
+      $("view-2d").setAttribute("aria-pressed", "false");
+      $("view-3d").setAttribute("aria-pressed", "true");
+      if (!gl) start3d();
+      else {
+        gl.resize();
+        gl.jumpTo({ center: [c.lng, c.lat], zoom: z });
+        sync3d();
+        var active = activeId && byId(activeId);
+        if (active) goTo(active);
+      }
+      hint3d();
+    }).catch(function () {
+      is3d = false;
+      $("map3d").hidden = true;
+      $("map").hidden = false;
+      hint("The 3D map could not be loaded on this device.");
+      setTimeout(function () { if (!is3d) hint(""); }, 5000);
     });
   }
 
@@ -575,6 +735,7 @@
       var card = el("button", "card");
       card.type = "button";
       card.dataset.id = h.id;
+      card.dataset.status = status(h);
 
       var top = el("span", "cardtop");
       top.appendChild(el("span", "kind", h.type));
@@ -627,7 +788,17 @@
     countEl.textContent = items.length === hotels.length
       ? plural(hotels.length, "hotel")
       : items.length + " of " + plural(hotels.length, "hotel");
+    shownItems = items;
+    sync3d();
+    updateFilterBadge();
     if (refit) fit(items);
+  }
+
+  // The Filters button shows how many filters are switched on.
+  function updateFilterBadge() {
+    var n = ($("type").value ? 1 : 0) + ($("open-only").checked ? 1 : 0);
+    $("more-count").textContent = n;
+    $("more-count").hidden = n === 0;
   }
 
   function hover(id, on) {
@@ -641,6 +812,7 @@
     activeId = id;
     var now = id && markers[id] && markers[id].getElement();
     if (now) now.classList.add("active");
+    sync3d();
   }
 
   /* ---------- detail ---------- */
@@ -788,7 +960,7 @@
     back.focus({ preventScroll: true });
 
     if (!map.hasLayer(markers[id])) markers[id].addTo(map);
-    move(function () { map.setView([h.lat, h.lng], Math.max(map.getZoom(), 16)); });
+    goTo(h);
     setHash(id);
   }
 
@@ -819,11 +991,31 @@
     if (activeId) closeDetail();
     goHome();
   });
+  $("more-btn").addEventListener("click", function () {
+    var open = $("more").hidden;
+    $("more").hidden = !open;
+    this.setAttribute("aria-expanded", String(open));
+  });
+  $("view-2d").addEventListener("click", function () { setView3d(false); });
+  $("view-3d").addEventListener("click", function () { setView3d(true); });
+
+  // Place menu, grouped by region in the order config.js gives.
   var areaSel = $("area");
-  AREAS.forEach(function (a) {
-    var o = el("option", null, a.name);
-    o.value = a.id;
-    areaSel.appendChild(o);
+  var regionOrder = cfg.REGIONS || [];
+  var byRegion = {};
+  AREAS.forEach(function (a) { (byRegion[a.region] = byRegion[a.region] || []).push(a); });
+  Object.keys(byRegion).sort(function (a, b) {
+    var ia = regionOrder.indexOf(a), ib = regionOrder.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+  }).forEach(function (region) {
+    var group = document.createElement("optgroup");
+    group.label = region;
+    byRegion[region].forEach(function (a) {
+      var o = el("option", null, a.name);
+      o.value = a.id;
+      group.appendChild(o);
+    });
+    areaSel.appendChild(group);
   });
   areaSel.addEventListener("change", function () { setArea(areaSel.value); });
 

@@ -1,15 +1,24 @@
 # RentMap
 
-Hotels, resorts and guest houses in Bulacan and other North Luzon cities, on a
-black-and-white map with colour-coded pins. The hotel list is loaded live from OpenStreetMap each
-time the page is opened, so it follows the real map data instead of a fixed
-list.
+Hotels, resorts and guest houses across Luzon on a colour map, with
+colour-coded pins. The hotel list is loaded live from OpenStreetMap each time
+the page is opened, so it follows the real map data instead of a fixed list.
 
-The **Place** menu switches between Bulacan (the whole province, the default)
-and fifteen cities: Baguio, Angeles and Clark, San Fernando (Pampanga),
-Olongapo and Subic, Tarlac City, Cabanatuan, Dagupan, San Fernando and San
-Juan (La Union), Vigan, Laoag, Tuguegarao, Santiago (Isabela), Baler, Balanga
-and Alaminos. Each place is loaded only when it is chosen.
+- `index.html` is the landing page: what the site does and a list of places.
+- `map.html` is the map itself.
+
+The **Place** menu on the map covers 44 places grouped by region — Central
+Luzon (with Bulacan, the whole province, as the default), Metro Manila, Ilocos
+and Cordillera, Cagayan Valley and Batanes, Southern Luzon, and Bicol. Each
+place is loaded only when it is chosen. The map cannot be dragged outside
+Luzon.
+
+The **2D / 3D buildings** switch on the map changes between the normal colour
+map and a tilted 3D view where buildings stand up once you zoom in. The 3D
+view is only downloaded when it is first opened.
+
+Search is always visible; type, sort order and "open now" sit behind the
+**Filters** button, which shows how many are switched on.
 
 For each hotel the page shows its type, town, an open-now status, opening
 hours, phone, stars, rooms and features where the map data has them, a Google
@@ -30,7 +39,7 @@ It is a static site: no build step, no server code, no API key.
 - **Open now**: worked out from the hotel's `opening_hours` in OpenStreetMap
   and the current time in Manila. Many hotels have no hours recorded there;
   those show "Hours not listed" and are never claimed to be open. The
-  **Open now** switch keeps only hotels whose hours say they are open.
+  **open now** filter keeps only hotels whose hours say they are open.
 - **Map colours**: green = open now, red = closed now, yellow = fully
   booked, grey = no opening hours recorded. The same colours mark each hotel
   in the list.
@@ -53,7 +62,8 @@ its OpenStreetMap entry, which anyone can edit.
 
 ## Run it
 
-Serve the folder and open http://localhost:8000:
+Serve the folder and open http://localhost:8000 (the map is at
+http://localhost:8000/map.html):
 
 ```bash
 python3 -m http.server 8000
@@ -62,8 +72,8 @@ python3 -m http.server 8000
 ## Put it online
 
 Any static host works (Vercel, GitHub Pages, Netlify): publish the repository
-root. Every place and hotel has its own shareable link (`…/#baguio`,
-`…/#baguio/n123456`).
+root. Every place and hotel has its own shareable link (`…/map.html#baguio`,
+`…/map.html#baguio/n123456`); older links without `map.html` still work.
 
 ## Install it on a phone
 
@@ -81,9 +91,9 @@ Street View need a connection.
 
 `config.js` holds the settings: the Bulacan map's starting view, the area to
 download (`BBOX`) and the province outline that trims it (`BOUNDARY`), the
-other cities in the Place menu (`CITIES`), the time zone, how long the list is
-reused, and the town centres. To add a city, add an entry to `CITIES` with an
-id, a name, its centre and a box around it; it works without a saved copy,
+other places in the Place menu (`CITIES`, each with a `region`), the time zone, how long the list is
+reused, and the town centres. To add a place, add an entry to `CITIES` with an
+id, a name, a region, its centre and a box around it; it works without a saved copy,
 which only serves as a fallback. A hotel is listed under the town named in
 its OpenStreetMap address, or otherwise under the nearest town centre, so a
 hotel near a boundary can appear under the neighbouring town.
@@ -103,6 +113,8 @@ not guarantee. For the official, supported pictures add a key:
 
 ## Credits
 
-Map by [Leaflet](https://leafletjs.com) (bundled in `vendor/leaflet`). Map
-tiles and hotel data © OpenStreetMap contributors, available under the Open
-Database License. Pictures come from Google Street View.
+2D map by [Leaflet](https://leafletjs.com) (bundled in `vendor/leaflet`), 3D
+map by [MapLibre GL JS](https://maplibre.org) (bundled in `vendor/maplibre`)
+with the [OpenFreeMap](https://openfreemap.org) "liberty" style and tiles.
+Map tiles and hotel data © OpenStreetMap contributors, available under the
+Open Database License. Pictures come from Google Street View.
