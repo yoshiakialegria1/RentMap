@@ -80,6 +80,16 @@
   var booked = {};
   (cfg.FULLY_BOOKED || []).forEach(function (id) { booked[String(id).split("/").pop()] = true; });
 
+  // Price per night in pesos, kept by the site owner (config.js). 0 = not listed.
+  var prices = {};
+  Object.keys(cfg.PRICES || {}).forEach(function (id) {
+    var n = Number(cfg.PRICES[id]);
+    if (n > 0) prices[String(id).split("/").pop()] = n;
+  });
+  function priceOf(h) { return prices[h.id] || 0; }
+  function money(n) { return "₱" + Math.round(n).toLocaleString("en-PH"); }
+  var nights = 1;   // remembered while browsing, for the total on a hotel's page
+
   // "booked" | "open" | "closed" | "unclear" (hours listed but not understood) | "unknown" (no hours listed)
   function status(h) {
     if (booked[h.id]) return "booked";
@@ -510,6 +520,7 @@
     out.sort(function (a, b) {
       var byName = a.name.localeCompare(b.name);
       if (sort === "stars") return b.stars - a.stars || byName;
+      if (sort === "price") return (priceOf(a) || Infinity) - (priceOf(b) || Infinity) || byName;
       if (sort === "open") return RANK[status(a)] - RANK[status(b)] || byName;
       return byName;
     });
@@ -557,6 +568,12 @@
 
       card.appendChild(el("h3", null, h.name));
       card.appendChild(el("p", "area", place(h)));
+
+      if (priceOf(h)) {
+        var price = el("p", "cardprice", money(priceOf(h)));
+        price.appendChild(el("small", null, " / night"));
+        card.appendChild(price);
+      }
 
       var bits = [];
       if (h.stars) bits.push(stars(h.stars));
@@ -623,6 +640,42 @@
     return a;
   }
 
+  // Price per night with a nights stepper and the total for the stay.
+  function priceBox(h) {
+    var box = el("div", "pricebox");
+    var per = priceOf(h);
+    if (!per) {
+      box.appendChild(el("p", "pricenone", "Price per night not listed"));
+      box.appendChild(el("p", "pricehint", "Use “Check rooms and prices” below for current rates."));
+      return box;
+    }
+    var price = el("p", "price", money(per));
+    price.appendChild(el("small", null, " / night"));
+    box.appendChild(price);
+
+    var row = el("div", "nights");
+    var minus = el("button", "step", "−"), plus = el("button", "step", "+");
+    var count = el("span", "nightcount"), total = el("p", "total");
+    minus.type = plus.type = "button";
+    minus.setAttribute("aria-label", "One night fewer");
+    plus.setAttribute("aria-label", "One night more");
+    count.setAttribute("aria-live", "polite");
+    function draw() {
+      count.textContent = plural(nights, "night");
+      total.textContent = "Total " + money(per * nights);
+      minus.disabled = nights <= 1;
+      plus.disabled = nights >= 60;
+    }
+    minus.addEventListener("click", function () { if (nights > 1) { nights--; draw(); } });
+    plus.addEventListener("click", function () { if (nights < 60) { nights++; draw(); } });
+    row.appendChild(minus); row.appendChild(count); row.appendChild(plus);
+    box.appendChild(row);
+    box.appendChild(total);
+    box.appendChild(el("p", "pricehint", "Price set by the site owner. Confirm the rate with the hotel before booking."));
+    draw();
+    return box;
+  }
+
   function openDetail(id) {
     var h = byId(id);
     if (!h) return;
@@ -657,6 +710,8 @@
     body.appendChild(el("h2", null, h.name));
     body.appendChild(el("p", "area", place(h)));
     if (h.stars) body.appendChild(el("p", "stars", stars(h.stars) + " " + h.stars + "-star"));
+
+    body.appendChild(priceBox(h));
 
     var dl = el("dl", "facts");
     fact(dl, "Opening hours", h.hours || "Not listed");
