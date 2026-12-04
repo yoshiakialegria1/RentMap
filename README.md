@@ -13,9 +13,13 @@ It is a static site: no build step, no server code, no API key.
 
 ## What "live" means here
 
-- **Which hotels exist**: downloaded from OpenStreetMap (through the public
-  Overpass API) on each visit. A visitor's browser reuses the list for 30
-  minutes; the **Refresh** link downloads a new one.
+- **Which hotels exist**: downloaded from OpenStreetMap (through public
+  Overpass API servers) on each visit. A visitor's browser reuses the list
+  for 30 minutes; the **Refresh** link downloads a new one.
+- **When the live download fails**: those public servers are often busy. The
+  page therefore shows a saved copy of the list (`hotels-snapshot.js`)
+  straight away and replaces it when a server answers. If none does, the
+  saved copy stays and the bar under the header says which date it is from.
 - **Open now**: worked out from the hotel's `opening_hours` in OpenStreetMap
   and the current time in Manila. Many hotels have no hours recorded there;
   those show "Hours not listed" and are never claimed to be open. The
@@ -42,9 +46,9 @@ root. Every hotel has its own shareable link (`…/#n123456`).
 
 ## Settings
 
-`config.js` holds the settings: the map's starting view, the province to load
-(`PROVINCE_ISO`, with `BBOX` as a fallback), the time zone, how long the list
-is reused, and the town centres. A hotel is listed under the town named in
+`config.js` holds the settings: the map's starting view, the area to download
+(`BBOX`) and the province outline that trims it (`BOUNDARY`), the time zone,
+how long the list is reused, and the town centres. A hotel is listed under the town named in
 its OpenStreetMap address, or otherwise under the nearest town centre, so a
 hotel near a boundary can appear under the neighbouring town.
 

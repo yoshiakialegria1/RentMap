@@ -4,12 +4,15 @@
   var cfg = window.RENTMAP || {};
   var home = cfg.HOME || { center: [14.88, 120.93], zoom: 11 };
   var towns = cfg.TOWNS || [];
-  var CACHE_KEY = "rentmap-hotels-v1";
+  var CACHE_KEY = "rentmap-hotels-v2";
+  // Public OpenStreetMap data servers, tried in order. They are often busy, so
+  // the page never depends on any one of them answering.
   var OVERPASS = [
     "https://overpass-api.de/api/interpreter",
-    "https://overpass.private.coffee/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter"
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter"
   ];
+  var boundary = cfg.BOUNDARY || [];
   var TYPES = { hotel: "Hotel", resort: "Resort", guest_house: "Guest house", motel: "Motel", hostel: "Hostel" };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -102,6 +105,17 @@
     return best;
   }
 
+  // Is the point inside the province outline? (ray casting)
+  function inProvince(lat, lng) {
+    if (boundary.length < 3) return true;
+    var inside = false;
+    for (var i = 0, j = boundary.length - 1; i < boundary.length; j = i++) {
+      var a = boundary[i], b = boundary[j];
+      if ((a[0] > lat) !== (b[0] > lat) && lng < (b[1] - a[1]) * (lat - a[0]) / (b[0] - a[0]) + a[1]) inside = !inside;
+    }
+    return inside;
+  }
+
   function plain(s) { return String(s || "").toLowerCase().replace(/city of|city|municipality of/g, "").replace(/[^a-zñ]/g, ""); }
 
   function townOf(tags, lat, lng) {
@@ -132,12 +146,13 @@
     var lat = e.lat != null ? e.lat : e.center && e.center.lat;
     var lng = e.lon != null ? e.lon : e.center && e.center.lon;
     var name = (tags.name || tags["name:en"] || "").trim();
-    if (!name || typeof lat !== "number" || typeof lng !== "number" || !TYPES[tags.tourism]) return null;
+    var type = TYPES[tags.tourism] || (tags.leisure === "resort" ? TYPES.resort : "");
+    if (!name || !type || typeof lat !== "number" || typeof lng !== "number" || !inProvince(lat, lng)) return null;
     var stars = parseFloat(tags.stars);
     return {
       id: e.type.charAt(0) + e.id,
       name: name,
-      type: TYPES[tags.tourism],
+      type: type,
       lat: lat, lng: lng,
       town: townOf(tags, lat, lng),
       address: [[tags["addr:housenumber"], tags["addr:street"]].filter(Boolean).join(" "), tags["addr:barangay"] || tags["addr:suburb"] || tags["addr:village"]].filter(Boolean).join(", "),
@@ -154,16 +169,29 @@
     };
   }
 
-  function query(scope) {
-    var filter = '["tourism"~"^(hotel|resort|guest_house|motel|hostel)$"]["name"]';
-    return "[out:json][timeout:25];" + scope.pre + "nwr" + filter + scope.where + ";out center tags;";
+  function toHotels(elements) {
+    var seen = {};
+    return (elements || []).map(toHotel).filter(function (h) {
+      if (!h || seen[h.id]) return false;
+      seen[h.id] = true;
+      return true;
+    });
   }
 
-  function ask(body, i) {
-    i = i || 0;
+  function query() {
+    var box = "(" + (cfg.BBOX || [14.66, 120.68, 15.27, 121.38]).join(",") + ")";
+    return "[out:json][timeout:40];(" +
+      'nwr["tourism"~"^(hotel|resort|guest_house|motel|hostel)$"]["name"]' + box + ";" +
+      'nwr["leisure"="resort"]["name"]' + box + ";" +
+      ");out center tags;";
+  }
+
+  // Ask one server. Busy servers answer with an error page, or with an empty
+  // result and a "remark", so both count as failures.
+  function askOne(url, body) {
     var ctl = new AbortController();
-    var timer = setTimeout(function () { ctl.abort(); }, 30000);
-    return fetch(OVERPASS[i], {
+    var timer = setTimeout(function () { ctl.abort(); }, 45000);
+    return fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: "data=" + encodeURIComponent(body),
@@ -173,76 +201,99 @@
       return res.json();
     }).then(function (data) {
       clearTimeout(timer);
+      if (!data || !Array.isArray(data.elements) || (!data.elements.length && data.remark)) throw new Error("no data");
       return data;
-    }).catch(function (err) {
+    }, function (err) {
       clearTimeout(timer);
-      if (i + 1 < OVERPASS.length) return ask(body, i + 1);
       throw err;
     });
   }
 
-  function download() {
-    var province = { pre: 'area["ISO3166-2"="' + (cfg.PROVINCE_ISO || "PH-BUL") + '"]->.a;', where: "(area.a)" };
-    var box = { pre: "", where: "(" + (cfg.BBOX || [14.66, 120.68, 15.27, 121.38]).join(",") + ")" };
-    return ask(query(province)).then(function (data) {
-      if (data.elements && data.elements.length) return data;
-      return ask(query(box));
-    }).then(function (data) {
-      var seen = {};
-      return (data.elements || []).map(toHotel).filter(function (h) {
-        if (!h || seen[h.id]) return false;
-        seen[h.id] = true;
-        return true;
-      });
+  // Two rounds over the servers: a busy one often answers on the next try.
+  function download(attempt) {
+    attempt = attempt || 0;
+    return askOne(OVERPASS[attempt % OVERPASS.length], query()).then(function (data) {
+      var items = toHotels(data.elements);
+      if (!items.length) throw new Error("empty");
+      return items;
+    }).catch(function (err) {
+      if (attempt + 1 < OVERPASS.length * 2) return download(attempt + 1);
+      throw err;
     });
   }
 
   function readCache() {
     try {
       var c = JSON.parse(localStorage.getItem(CACHE_KEY));
-      if (c && Array.isArray(c.items) && Date.now() - c.at < (cfg.CACHE_MINUTES || 30) * 60000) return c;
+      if (c && Array.isArray(c.items) && c.items.length && Date.now() - c.at < (cfg.CACHE_MINUTES || 30) * 60000) return c;
     } catch (e) { /* no usable cache */ }
     return null;
   }
 
+  function clock(at) { return new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+  function day(at) { return new Date(at).toLocaleDateString([], { year: "numeric", month: "short", day: "numeric" }); }
+
+  var saved = (function () {
+    var snap = window.RENTMAP_SNAPSHOT;
+    return snap && Array.isArray(snap.elements) ? { at: snap.at, items: toHotels(snap.elements) } : { at: "", items: [] };
+  })();
+  var loading = false;
+
   function load(force) {
     var cached = !force && readCache();
-    if (cached) { show(cached.items, cached.at); return; }
+    if (cached) {
+      show(cached.items);
+      setNote("Live from OpenStreetMap · updated " + clock(cached.at), true);
+      return;
+    }
+    if (loading) return;
+    loading = true;
 
-    $("updated").textContent = "Loading live hotel data…";
-    $("refresh").hidden = true;
+    // Show the saved list straight away; the live download replaces it.
+    if (!hotels.length && saved.items.length) show(saved.items);
     if (!hotels.length) message("Loading hotels from OpenStreetMap…");
+    setNote(hotels.length ? "Checking OpenStreetMap for updates…" : "Loading live hotel data…", false);
 
     download().then(function (items) {
+      loading = false;
       var at = Date.now();
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: at, items: items })); } catch (e) { /* storage full or off */ }
-      show(items, at);
+      show(items);
+      setNote("Live from OpenStreetMap · updated " + clock(at), true);
     }, function () {
-      $("refresh").hidden = false;
+      loading = false;
       if (hotels.length) {
-        $("updated").textContent = "Could not refresh — showing the earlier list.";
+        setNote(hotels === saved.items
+          ? "Live update unavailable — showing the list saved on " + day(saved.at) + "."
+          : "Could not refresh — showing the earlier list.", true);
       } else {
-        $("updated").textContent = "Live hotel data could not be loaded.";
+        setNote("Live hotel data could not be loaded.", true);
         message("The hotel list could not be loaded. The map data service may be busy.", "Try again", function () { load(true); });
       }
     });
   }
 
-  function show(items, at) {
+  function setNote(text, canRefresh) {
+    $("updated").textContent = text;
+    $("refresh").hidden = !canRefresh;
+  }
+
+  // Put a list on screen. The first one sets the map view; later ones (a live
+  // update arriving) leave the view, the filters and an open hotel alone.
+  function show(items) {
+    var first = !hotels.length;
     Object.keys(markers).forEach(function (id) { map.removeLayer(markers[id]); });
     markers = {};
     hotels = items;
     hotels.forEach(addMarker);
 
-    $("updated").textContent = "Live from OpenStreetMap · updated " +
-      new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-    $("refresh").hidden = false;
-
     buildTownChips();
     buildTypeOptions();
     var want = location.hash.slice(1);
-    if (want && markers[want]) { renderList(false); openDetail(want); }
-    else { if (activeId) leaveDetail(); renderList(true); }
+    if (activeId && markers[activeId]) { renderList(false); return; }
+    if (activeId) leaveDetail();
+    if (first && want && markers[want]) { renderList(false); openDetail(want); }
+    else renderList(first);
   }
 
   /* ---------- map ---------- */
