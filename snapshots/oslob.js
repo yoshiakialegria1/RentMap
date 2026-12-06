@@ -1,0 +1,41 @@
+/* Saved copy of the hotel list for this place, from OpenStreetMap.
+ * Shown until a live download answers. Data (c) OpenStreetMap contributors, ODbL. */
+(window.RENTMAP_SNAPSHOTS = window.RENTMAP_SNAPSHOTS || {})["oslob"] = {
+  at: "2026-12-06T09:59:56Z",
+  elements: [
+    {"type":"node","id":2921578263,"lat":9.519435,"lon":123.431088,"tags":{"addr:street":"San Jose Street","addr:town":"Oslob","internet_access":"wlan","name":"Malonzo Pension House","phone":"+63 32 4819036","tourism":"guest_house"}},
+    {"type":"node","id":3380494582,"lat":9.461746,"lon":123.378033,"tags":{"addr:street":"Natalio Bacalso Avenue","name":"Sigbin de Tan-awan","tourism":"guest_house"}},
+    {"type":"node","id":3777821904,"lat":9.526093,"lon":123.436427,"tags":{"addr:street":"R. Magsaysay Street","addr:village":"Lagunde","name":"Oslob Whale Watching B&B","phone":"+63 9173209040","tourism":"guest_house"}},
+    {"type":"node","id":4091041434,"lat":9.516338,"lon":123.426948,"tags":{"addr:street":"Poblacion, Camburong","name":"Germaroze Guesthouse","tourism":"guest_house","website":"https://germarozeguesthouse.jouwweb.nl/"}},
+    {"type":"node","id":4198384975,"lat":9.520032,"lon":123.431742,"tags":{"name":"Oslob New Village","tourism":"motel"}},
+    {"type":"node","id":4328960191,"lat":9.459953,"lon":123.376677,"tags":{"addr:street":"Natalio Bacalso Avenue","addr:village":"Tan-awan","name":"Casa Bonita Inn","phone":"+63 933 062 1867","tourism":"guest_house"}},
+    {"type":"node","id":4328995489,"lat":9.460071,"lon":123.377006,"tags":{"addr:street":"Natalio Bacalso Avenue","addr:village":"Tan-awan","name":"Ester's Place","opening_hours":"Mo-Su 00:00-23:00","phone":"+63 933 062 1867","tourism":"guest_house"}},
+    {"type":"node","id":4403876232,"lat":9.537037,"lon":123.442915,"tags":{"name":"Luzmin BH-Cottages and Bungalows","name:en":"Luzmin BH-Cottages and Bungalows","tourism":"hotel"}},
+    {"type":"node","id":4403880130,"lat":9.531832,"lon":123.439681,"tags":{"addr:street":"Natalio Bacalso Avenue","name":"Luzmin BH-Cottages and Bungalows","name:en":"Luzmin BH-Cottages and Bungalows","tourism":"hostel"}},
+    {"type":"node","id":4624901789,"lat":9.415781,"lon":123.320844,"tags":{"internet_access":"wlan","name":"The Farm","name:en":"The Farm","opening_hours":"24/7","tourism":"hotel"}},
+    {"type":"node","id":4684538689,"lat":9.521012,"lon":123.432191,"tags":{"addr:street":"M. J. Cuenco Street","internet_access":"wlan","name":"Potrido's Inn","tourism":"hostel"}},
+    {"type":"node","id":4730073193,"lat":9.531696,"lon":123.440448,"tags":{"name":"Lagnasons Place","name:en":"Lagnasons Place","tourism":"hotel"}},
+    {"type":"node","id":4761038222,"lat":9.460924,"lon":123.377934,"tags":{"name":"Chateau de Tan-awan","name:en":"Chateau de Tan-awan","tourism":"hostel"}},
+    {"type":"node","id":4770176622,"lat":9.521729,"lon":123.432343,"tags":{"addr:housenumber":"1","addr:street":"Natalio Bacalso Avenue","email":"oslobcecu1@yahoo.com","internet_access":"wlan","name":"Red Door Inn & Whale Shark Encounter Tour","phone":"+63 977 809 9252","tourism":"hotel"}},
+    {"type":"node","id":4784154423,"lat":9.513427,"lon":123.423465,"tags":{"addr:street":"Natalio Bacalso Avenue","internet_access":"wlan","name":"Jhun Kong Transient House","opening_hours":"24/7","phone":"+63 906 069 4193","tourism":"guest_house"}},
+    {"type":"node","id":4819132121,"lat":9.47086,"lon":123.382374,"tags":{"name":"The Biggies Inn","name:en":"The Biggies Inn","tourism":"guest_house"}},
+    {"type":"node","id":4967454926,"lat":9.533262,"lon":123.437872,"tags":{"addr:street":"Eskina Ochenta St","name":"Oville Lodging House","name:en":"Oville Lodging House","tourism":"hostel"}},
+    {"type":"node","id":5117342025,"lat":9.463941,"lon":123.379475,"tags":{"name":"Mcv brothers","name:en":"Mcv brothers","tourism":"guest_house"}},
+    {"type":"node","id":5117583721,"lat":9.463858,"lon":123.379846,"tags":{"addr:street":"Natalio Bacalso Avenue","internet_access":"wlan","name":"Sharky's Hostel","name:en":"Sharky's Hostel","tourism":"hostel"}},
+    {"type":"node","id":5119786623,"lat":9.463471,"lon":123.379247,"tags":{"name":"BCD's Place","name:en":"BCD's Place","tourism":"hotel"}},
+    {"type":"node","id":5206177623,"lat":9.526839,"lon":123.437106,"tags":{"internet_access":"wlan","name":"MWR Pension House","tourism":"guest_house"}},
+    {"type":"node","id":5389528026,"lat":9.519408,"lon":123.431193,"tags":{"addr:street":"San Jose Street","name":"Hotel Sebastian","tourism":"hotel"}},
+    {"type":"node","id":5447192621,"lat":9.461837,"lon":123.37854,"tags":{"leisure":"resort","name":"Aaron beach resort"}},
+    {"type":"node","id":5474382927,"lat":9.46733,"lon":123.381023,"tags":{"name":"D'Downhill","tourism":"hotel"}},
+    {"type":"node","id":5549598690,"lat":9.518523,"lon":123.427556,"tags":{"name":"Luna Oslob \"extension house\"","tourism":"hotel"}},
+    {"type":"node","id":5549608871,"lat":9.522186,"lon":123.432729,"tags":{"name":"Casa Solmar","tourism":"hotel"}},
+    {"type":"node","id":5788984764,"lat":9.513679,"lon":123.423775,"tags":{"name":"Red Seaview","tourism":"hostel"}},
+    {"type":"node","id":6140011186,"lat":9.524355,"lon":123.436131,"tags":{"addr:street":"R. Magsaysay Street","name":"Mother Teresa","tourism":"hostel"}},
+    {"type":"node","id":6239058486,"lat":9.526542,"lon":123.436997,"tags":{"addr:street":"R. Magsaysay Street","name":"Good Hearts Inn By the Sea","tourism":"guest_house"}},
+    {"type":"node","id":6447498590,"lat":9.516596,"lon":123.426756,"tags":{"name":"Germaroze","tourism":"hotel"}},
+    {"type":"node","id":10677248906,"lat":9.516693,"lon":123.426862,"tags":{"name":"Sascha's Resort Oslob","tourism":"hotel"}},
+    {"type":"node","id":11068026805,"lat":9.468295,"lon":123.381775,"tags":{"addr:street":"Natalio Bacalso Avenue","email":"loweva3178@yahoo.com","internet_access":"wlan","name":"Stay N Save","opening_hours":"Mo-Su 08:00-22:00","phone":"+63 922 482 2005","tourism":"hostel"}},
+    {"type":"node","id":13026457601,"lat":9.522622,"lon":123.434612,"tags":{"internet_access":"wlan","name":"JUN‘s INN","tourism":"guest_house"}},
+    {"type":"node","id":13518301434,"lat":9.519565,"lon":123.43219,"tags":{"name":"J.R.'s Cottage ( JR Cottage JRM Place ) (correct location)","tourism":"hotel"}}
+  ]
+};

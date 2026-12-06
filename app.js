@@ -16,7 +16,7 @@
     towns: cfg.TOWNS || []
   }].concat((cfg.CITIES || []).map(function (c) {
     return {
-      id: c.id, name: c.name, region: c.region || "Luzon", bbox: c.bbox,
+      id: c.id, name: c.name, region: c.region || "Philippines", bbox: c.bbox,
       home: { center: c.center, zoom: c.zoom || 13 },
       boundary: [],
       towns: c.towns || [[c.name, c.center[0], c.center[1]]]
@@ -412,11 +412,11 @@
 
   /* ---------- map ---------- */
 
-  // The map cannot be dragged or zoomed out beyond Luzon: [south, west], [north, east].
-  var LUZON = [[11.8, 118.8], [21.3, 125.2]];
+  // The map cannot be dragged or zoomed out beyond the Philippines: [south, west], [north, east].
+  var LIMITS = [[4.0, 115.5], [21.5, 128.0]];
 
   var map = L.map("map", {
-    zoomControl: false, minZoom: 6, maxBounds: LUZON, maxBoundsViscosity: 1
+    zoomControl: false, minZoom: 5, maxBounds: LIMITS, maxBoundsViscosity: 1
   }).setView(home.center, home.zoom);
   L.control.zoom({ position: "bottomright" }).addTo(map);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
@@ -430,7 +430,7 @@
     var known = { open: 1, closed: 1, booked: 1 }[status(h)];
     // Coloured pins sit above the grey ones so they are not buried in a crowd.
     var m = L.marker([h.lat, h.lng], { icon: icon, alt: h.name, keyboard: false, zIndexOffset: known ? 500 : 0 });
-    m.bindTooltip(h.name, { direction: "top", offset: [0, -10], className: "pin-tip" });
+    m.bindTooltip(h.name, { direction: "top", offset: [0, -7], className: "pin-tip" });
     m.on("add", function () {
       var node = m.getElement();
       node.classList.toggle("active", h.id === activeId);
@@ -536,9 +536,9 @@
       zoom: map.getZoom() - 1,
       pitch: 60,
       bearing: -15,
-      minZoom: 5,
+      minZoom: 4,
       maxPitch: 75,
-      maxBounds: [[LUZON[0][1], LUZON[0][0]], [LUZON[1][1], LUZON[1][0]]]
+      maxBounds: [[LIMITS[0][1], LIMITS[0][0]], [LIMITS[1][1], LIMITS[1][0]]]
     });
     gl.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
     gl.on("load", function () {
@@ -549,9 +549,9 @@
         source: "hotels",
         layout: { "circle-sort-key": ["get", "rank"] },
         paint: {
-          "circle-radius": ["case", ["get", "active"], 11, 7],
+          "circle-radius": ["case", ["get", "active"], 8, 5],
           "circle-color": ["match", ["get", "status"], "open", COLOURS.open, "closed", COLOURS.closed, "booked", COLOURS.booked, "#8a98a0"],
-          "circle-stroke-width": ["case", ["get", "active"], 3, 2],
+          "circle-stroke-width": ["case", ["get", "active"], 2.5, 1.5],
           "circle-stroke-color": ["case", ["get", "active"], "#13242c", "#ffffff"]
         }
       });

@@ -1,0 +1,43 @@
+/* Saved copy of the hotel list for this place, from OpenStreetMap.
+ * Shown until a live download answers. Data (c) OpenStreetMap contributors, ODbL. */
+(window.RENTMAP_SNAPSHOTS = window.RENTMAP_SNAPSHOTS || {})["surigao"] = {
+  at: "2026-12-06T10:04:06Z",
+  elements: [
+    {"type":"node","id":997967603,"lat":9.774435,"lon":125.486983,"tags":{"name":"Barton's","tourism":"hotel"}},
+    {"type":"node","id":1030273380,"lat":9.780994,"lon":125.487513,"tags":{"addr:city":"Surigao City","name":"S.E.C. Mini Hotel & Pool","tourism":"hotel"}},
+    {"type":"node","id":1600999965,"lat":9.788797,"lon":125.494791,"tags":{"internet_access":"no","name":"SLB Pension House","phone":"+63 86 232 6739","tourism":"hotel"}},
+    {"type":"node","id":2320260401,"lat":9.809519,"lon":125.458106,"tags":{"addr:city":"Surigao","addr:street":"Maharlika Highway","name":"Almont Hotel and Beach Resort","tourism":"hotel"}},
+    {"type":"node","id":2553694111,"lat":9.771774,"lon":125.48349,"tags":{"addr:city":"Surigao City","addr:street":"Surigao-Butuan National Highway","name":"Parkway Hotel","tourism":"hotel"}},
+    {"type":"node","id":2553701512,"lat":9.788507,"lon":125.454632,"tags":{"addr:barangay":"Rizal","addr:city":"Surigao City","internet_access":"wlan","name":"Wayok Lodge","opening_hours":"24/7","tourism":"hotel"}},
+    {"type":"node","id":4488399991,"lat":9.785402,"lon":125.49681,"tags":{"addr:street":"Navarro Street","air_conditioning":"yes","internet_access":"wlan","name":"E.Y. Suites","phone":"+63 86 826 5440","tourism":"hotel"}},
+    {"type":"node","id":4554839191,"lat":9.785005,"lon":125.499551,"tags":{"addr:street":"Borromeo Street","air_conditioning":"yes","email":"annexhotelsurigao@yahoo.com","internet_access":"wlan","name":"Annex Hotel","name:en":"Annex Hotel","phone":"+63 86 826 9732","tourism":"hotel","website":"http://www.annexhotelsurigao.com"}},
+    {"type":"node","id":4563462793,"lat":9.79112,"lon":125.485637,"tags":{"addr:street":"Carlos Villalba Street","internet_access":"wlan","name":"Surigao Tourist Inn Annex","name:en":"Surigao tourist inn annex","tourism":"guest_house"}},
+    {"type":"node","id":4564343358,"lat":9.787003,"lon":125.485184,"tags":{"air_conditioning":"yes","name":"Surigao Tourist Inn","tourism":"hotel"}},
+    {"type":"node","id":4564364192,"lat":9.787263,"lon":125.48534,"tags":{"addr:street":"Macario Diaz Street","name":"Destajo Travellers Inn","tourism":"guest_house"}},
+    {"type":"node","id":4830474323,"lat":9.7889,"lon":125.49082,"tags":{"internet_access":"wlan","name":"Golden Mile Pension Hauz","tourism":"guest_house"}},
+    {"type":"node","id":4836901444,"lat":9.771613,"lon":125.463213,"tags":{"name":"Romeo Sarminto Santander","name:en":"Romeo Sarminto Santander","tourism":"guest_house"}},
+    {"type":"node","id":5189609022,"lat":9.788974,"lon":125.492221,"tags":{"air_conditioning":"yes","name":"Lokal Suites","tourism":"hotel"}},
+    {"type":"node","id":5189616021,"lat":9.788238,"lon":125.490914,"tags":{"air_conditioning":"yes","name":"Solibao Hotel","tourism":"hotel"}},
+    {"type":"node","id":5190611727,"lat":9.791155,"lon":125.494708,"tags":{"name":"Sweet Decker Dormitel","tourism":"hostel"}},
+    {"type":"node","id":5197651128,"lat":9.788274,"lon":125.49759,"tags":{"addr:street":"Borromeo Street","name":"Firma's Lodge","tourism":"guest_house"}},
+    {"type":"node","id":5197651224,"lat":9.783007,"lon":125.500781,"tags":{"air_conditioning":"yes","name":"SLB Pensionne House","tourism":"hotel"}},
+    {"type":"node","id":5197662326,"lat":9.788698,"lon":125.496708,"tags":{"air_conditioning":"yes","name":"Miami City Suites","tourism":"hotel"}},
+    {"type":"node","id":5197662327,"lat":9.788812,"lon":125.496513,"tags":{"name":"Bohol Travellers Inn","tourism":"hotel"}},
+    {"type":"node","id":5197663821,"lat":9.789242,"lon":125.496912,"tags":{"air_conditioning":"yes","name":"E.Y. Suites","tourism":"hotel"}},
+    {"type":"node","id":5197907631,"lat":9.790443,"lon":125.492408,"tags":{"air_conditioning":"yes","name":"Centrotel Citi Suites","tourism":"hotel"}},
+    {"type":"node","id":5640763327,"lat":9.782022,"lon":125.498648,"tags":{"name":"RSY Pension House","tourism":"guest_house"}},
+    {"type":"node","id":6406539996,"lat":9.780179,"lon":125.466689,"tags":{"name":"136  10-99","tourism":"guest_house"}},
+    {"type":"node","id":8274001877,"lat":9.781626,"lon":125.495266,"tags":{"addr:city":"Surigao City","addr:street":"Nueva Street","name":"Leila's Pension House","tourism":"motel"}},
+    {"type":"node","id":13166991940,"lat":9.79033,"lon":125.496902,"tags":{"air_conditioning":"yes","name":"Boulevard Tourist Inn","tourism":"hotel"}},
+    {"type":"node","id":13180089232,"lat":9.788856,"lon":125.494661,"tags":{"air_conditioning":"yes","name":"Lix Hotel","tourism":"hotel"}},
+    {"type":"node","id":13183586701,"lat":9.789354,"lon":125.49448,"tags":{"name":"Saint Katherine Ladies Dormitory","tourism":"hostel"}},
+    {"type":"node","id":13339684601,"lat":9.771822,"lon":125.483566,"tags":{"name":"Parkway Hotel","tourism":"hotel"}},
+    {"type":"node","id":13508562806,"lat":9.783183,"lon":125.487155,"tags":{"name":"Mayumi's Ladies Boarding House","tourism":"hostel"}},
+    {"type":"way","id":248606031,"lat":9.775891,"lon":125.483852,"tags":{"addr:city":"Surigao City","addr:street":"Surigao-Butuan National Highway","air_conditioning":"yes","internet_access":"wlan","name":"Philippine Gateway Hotel","tourism":"hotel","website":"https://philgatewaysurigao.com"}},
+    {"type":"way","id":338134280,"lat":9.785313,"lon":125.500255,"tags":{"name":"Hotel Tavern","smoking":"isolated","tourism":"hotel","website":"https://hoteltavern.com/","wheelchair":"yes"}},
+    {"type":"way","id":360524113,"lat":9.804998,"lon":125.457675,"tags":{"name":"Seafarer's Inn","tourism":"hotel"}},
+    {"type":"way","id":392005524,"lat":9.784849,"lon":125.499381,"tags":{"addr:city":"Surigao City","addr:street":"Borromeo Street","air_conditioning":"yes","name":"Hotel Tavern Annex","smoking":"separated","tourism":"hotel"}},
+    {"type":"way","id":392532804,"lat":9.788957,"lon":125.492394,"tags":{"addr:street":"Narciso Street","air_conditioning":"yes","internet_access":"wlan","name":"JVC Apartelle","opening_hours":"24/7","tourism":"hotel"}},
+    {"type":"way","id":459980688,"lat":9.797883,"lon":125.471749,"tags":{"name":"Resbo Inn","tourism":"hotel"}}
+  ]
+};

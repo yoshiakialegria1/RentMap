@@ -7,7 +7,7 @@
  * copy is used when the network is unavailable. Map tiles, hotel data and
  * Google content are left to the browser.
  */
-var CACHE = "rentmap-shell-v6";
+var CACHE = "rentmap-shell-v7";
 var SHELL = [
   "./",
   "index.html",
