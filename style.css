@@ -427,10 +427,10 @@ body.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
 
 .pin {
   position: absolute;
-  width: 16px;
-  height: 16px;
+  width: 11px;
+  height: 11px;
   transform: translate(-50%, -50%);
-  border: 2px solid var(--white);
+  border: 1.5px solid var(--white);
   border-radius: 50%;
   background: var(--unknown);
   box-shadow: 0 1px 5px rgba(0, 0, 0, .45);

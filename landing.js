@@ -16,7 +16,7 @@
   function link(p) { return "map.html" + (p.id === "bulacan" ? "" : "#" + p.id); }
 
   var groups = {};
-  places.forEach(function (p) { (groups[p.region || "Luzon"] = groups[p.region || "Luzon"] || []).push(p); });
+  places.forEach(function (p) { (groups[p.region || "Philippines"] = groups[p.region || "Philippines"] || []).push(p); });
   var names = Object.keys(groups).sort(function (a, b) {
     var ia = order.indexOf(a), ib = order.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
