@@ -742,6 +742,7 @@ body.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh;
 
 .foot { padding: 28px 0 40px; font-size: 13px; color: var(--muted); }
 .foot a { color: var(--brand-dark); }
+.foot .author { margin-bottom: 8px; font-size: 14px; color: var(--ink); }
 
 @media (max-width: 860px) {
   .hero { padding: 96px 20px 80px; }
